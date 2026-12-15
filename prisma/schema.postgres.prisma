@@ -1,0 +1,100 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String              @id @default(cuid())
+  email        String              @unique
+  username     String              @unique
+  displayName  String
+  passwordHash String
+  role         String              @default("USER")
+  isDemo       Boolean             @default(false)
+  createdAt    DateTime            @default(now())
+  updatedAt    DateTime            @updatedAt
+
+  scores       ScoreRecord[]
+  achievements AchievementUnlock[]
+  sprites      PixelSprite[]
+  preference   UserPreference?
+
+  @@map("users")
+}
+
+model ScoreRecord {
+  id          String   @id @default(cuid())
+  userId      String
+  gameSlug    String
+  mode        String   @default("normal")
+  score       Int
+  level       Int      @default(1)
+  durationSec Int      @default(0)
+  dailyKey    String?
+  clientRefId String?
+  createdAt   DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, clientRefId])
+  @@index([gameSlug, mode, score])
+  @@index([dailyKey, score])
+  @@index([userId, createdAt])
+  @@map("score_records")
+}
+
+model AchievementUnlock {
+  id              String   @id @default(cuid())
+  userId          String
+  achievementCode String
+  unlockedAt      DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, achievementCode])
+  @@index([userId, unlockedAt])
+  @@map("achievement_unlocks")
+}
+
+model PixelSprite {
+  id          String   @id @default(cuid())
+  userId      String
+  title       String
+  size        Int
+  pixelsJson  String
+  category    String   @default("art")
+  isPublic    Boolean  @default(true)
+  clientRefId String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, clientRefId])
+  @@index([userId, createdAt])
+  @@index([isPublic, createdAt])
+  @@map("pixel_sprites")
+}
+
+model UserPreference {
+  id                   String   @id @default(cuid())
+  userId               String   @unique
+  theme                String   @default("dark")
+  crtFilter            Boolean  @default(false)
+  soundEnabled         Boolean  @default(true)
+  soundVolume          Int      @default(70)
+  controlLayout        String   @default("auto")
+  activeAvatarSpriteId String?
+  activeShipSpriteId   String?
+  activeHeroSpriteId   String?
+  updatedAt            DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_preferences")
+}
