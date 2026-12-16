@@ -1,0 +1,30 @@
+{
+  "name": "PixelVerse — Pixel Arcade & Studio",
+  "short_name": "PixelVerse",
+  "description": "6 tựa game pixel gốc 60 FPS, Pixel Sprite Studio, Thử thách Hàng ngày và Bảng xếp hạng.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07080F",
+  "theme_color": "#07080F",
+  "orientation": "any",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    { "name": "Thử thách Daily", "url": "/daily" },
+    { "name": "Pixel Sprite Studio", "url": "/studio" },
+    { "name": "Bảng xếp hạng", "url": "/leaderboard" }
+  ]
+}
