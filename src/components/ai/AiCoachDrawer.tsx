@@ -99,10 +99,10 @@ export function AiCoachDrawer() {
           onClick={() => setOpen(false)}
         >
           <div
-            className="pv-surface flex h-full w-full max-w-md flex-col border-l border-[var(--pv-border)]"
+            className="pv-surface flex h-[100dvh] max-h-[100dvh] w-full max-w-md flex-col border-l border-[var(--pv-border)]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-[var(--pv-border)] px-4 py-3.5">
+            <div className="flex shrink-0 items-center justify-between border-b border-[var(--pv-border)] px-4 py-3.5">
               <div className="flex items-center gap-2">
                 <Sparkles className="h-5 w-5 text-[var(--pv-accent-text)]" aria-hidden="true" />
                 <div>
@@ -124,7 +124,7 @@ export function AiCoachDrawer() {
               </button>
             </div>
 
-            <div className="flex-1 space-y-3 overflow-y-auto p-4">
+            <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-4">
               {messages.map((m, idx) => (
                 <div
                   key={idx}
@@ -161,8 +161,8 @@ export function AiCoachDrawer() {
               ))}
             </div>
 
-            <div className="border-t border-[var(--pv-border)] p-3">
-              <div className="mb-2 flex flex-wrap gap-1.5">
+            <div className="shrink-0 border-t border-[var(--pv-border)] p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))]">
+              <div className="mb-2.5 flex flex-wrap gap-1.5">
                 {QUICK_PROMPTS.map((qp) => (
                   <button
                     key={qp}
@@ -179,7 +179,7 @@ export function AiCoachDrawer() {
                   e.preventDefault();
                   void sendMessage(input);
                 }}
-                className="flex gap-2"
+                className="flex items-center gap-2"
               >
                 <input
                   type="text"
@@ -188,7 +188,7 @@ export function AiCoachDrawer() {
                   maxLength={400}
                   placeholder="Hỏi mẹo chơi, phím tắt, cách tăng điểm..."
                   aria-label="Nhập câu hỏi cho Pixel Coach"
-                  className="min-h-[44px] flex-1 rounded-lg border border-[var(--pv-border)] bg-[var(--pv-bg)] px-3 text-sm text-[var(--pv-fg)] placeholder:text-[var(--pv-muted)]"
+                  className="min-h-[44px] min-w-0 flex-1 rounded-lg border border-[var(--pv-border)] bg-[var(--pv-bg)] px-3 text-sm text-[var(--pv-fg)] placeholder:text-[var(--pv-muted)]"
                 />
                 <button
                   type="submit"

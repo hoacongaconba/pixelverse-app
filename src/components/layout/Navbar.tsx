@@ -22,16 +22,16 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--pv-border)] bg-[var(--pv-bg)]/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:gap-3 sm:px-4">
         <Link
           href="/"
-          className="flex min-h-[44px] items-center gap-2.5 rounded-lg pr-2"
+          className="flex min-h-[44px] min-w-0 items-center gap-2 rounded-lg pr-1 sm:gap-2.5 sm:pr-2"
           aria-label="Trang chủ PixelVerse"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--pv-border)] bg-[var(--pv-surface)]">
-            <Gamepad2 className="h-5 w-5 text-[var(--pv-accent-text)]" aria-hidden="true" />
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--pv-border)] bg-[var(--pv-surface)] sm:h-9 sm:w-9">
+            <Gamepad2 className="h-4 w-4 text-[var(--pv-accent-text)] sm:h-5 sm:w-5" aria-hidden="true" />
           </span>
-          <span className="pv-display text-base font-bold text-[var(--pv-fg)] sm:text-lg">
+          <span className="pv-display truncate text-sm font-bold text-[var(--pv-fg)] sm:text-lg">
             PIXELVERSE
           </span>
         </Link>
@@ -58,13 +58,13 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <CommandSearch />
           <ThemeToggle />
           {user ? (
             <Link
               href="/account"
-              className="pv-btn-secondary flex min-h-[44px] items-center gap-2 rounded-lg px-3 text-sm"
+              className="pv-btn-secondary flex min-h-[44px] items-center gap-2 rounded-lg px-2.5 text-xs sm:px-3 sm:text-sm"
             >
               {equipped.avatar ? (
                 <SpritePreview
@@ -82,9 +82,9 @@ export function Navbar() {
           ) : (
             <Link
               href="/login"
-              className="pv-btn-primary inline-flex min-h-[44px] items-center gap-2 rounded-lg px-3.5 text-sm"
+              className="pv-btn-primary inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-2.5 text-xs sm:gap-2 sm:px-3.5 sm:text-sm"
             >
-              <LogIn className="h-4 w-4" aria-hidden="true" />
+              <LogIn className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Đăng nhập</span>
             </Link>
           )}

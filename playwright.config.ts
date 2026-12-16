@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const baseURL = process.env.PLAYWRIGHT_BASE_URL || 'http://127.0.0.1:3105';
+const browserChannel = process.env.PLAYWRIGHT_CHANNEL || undefined;
 
 export default defineConfig({
   testDir: './e2e',
@@ -9,6 +10,7 @@ export default defineConfig({
   workers: 1,
   use: {
     baseURL,
+    channel: browserChannel,
     trace: 'retain-on-failure',
   },
   projects: [

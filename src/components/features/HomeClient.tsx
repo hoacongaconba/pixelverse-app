@@ -215,7 +215,7 @@ export function HomeClient() {
       <section className="pv-surface overflow-hidden rounded-2xl p-6 sm:p-8">
         <div className="grid items-center gap-6 lg:grid-cols-[1.35fr_0.85fr]">
           <div className="space-y-4">
-            <h1 className="pv-display text-3xl font-bold leading-tight text-[var(--pv-fg)] sm:text-4xl">
+            <h1 className="pv-display text-2xl font-bold leading-tight text-[var(--pv-fg)] sm:text-4xl">
               PHÒNG MÁY PIXEL ARCADE TRONG TÚI BẠN
             </h1>
             <p className="max-w-[62ch] text-base leading-relaxed text-[var(--pv-muted)]">

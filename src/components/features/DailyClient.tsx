@@ -19,11 +19,12 @@ function formatCountdown(targetIso: string, nowMs: number): string {
 export function DailyClient() {
   const daily = useMemo(() => getDailyChallengeInfo(), []);
   const game = useMemo(() => getGameCatalogItem(daily.gameSlug)!, [daily.gameSlug]);
-  const [nowMs, setNowMs] = useState<number>(() => Date.now());
+  const [nowMs, setNowMs] = useState<number | null>(null);
   const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    setNowMs(Date.now());
     const timer = window.setInterval(() => setNowMs(Date.now()), 1000);
     return () => window.clearInterval(timer);
   }, []);
@@ -58,7 +59,7 @@ export function DailyClient() {
             </span>
             <span className="pv-tabular inline-flex items-center gap-1.5 rounded-md bg-[var(--pv-surface-2)] px-2.5 py-1 font-semibold text-[var(--pv-mint)]">
               <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-              Đổi màn sau {formatCountdown(daily.resetsAtIso, nowMs)}
+              Đổi màn sau {nowMs === null ? '--:--:--' : formatCountdown(daily.resetsAtIso, nowMs)}
             </span>
           </div>
 
