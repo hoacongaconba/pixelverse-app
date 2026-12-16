@@ -1,0 +1,95 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { Gamepad2, Calendar, Palette, Trophy, Award, User, LogIn } from 'lucide-react';
+import { useAuth } from '@/hooks/useAuth';
+import { ThemeToggle } from './ThemeToggle';
+import { CommandSearch } from './CommandSearch';
+import { SpritePreview } from '@/components/ui/SpritePreview';
+
+const NAV_ITEMS = [
+  { href: '/', label: 'Arcade', icon: Gamepad2 },
+  { href: '/daily', label: 'Daily', icon: Calendar },
+  { href: '/studio', label: 'Studio', icon: Palette },
+  { href: '/leaderboard', label: 'Bảng XH', icon: Trophy },
+  { href: '/achievements', label: 'Thành tựu', icon: Award },
+];
+
+export function Navbar() {
+  const pathname = usePathname();
+  const { user, equipped } = useAuth();
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-[var(--pv-border)] bg-[var(--pv-bg)]/95 backdrop-blur-sm">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
+        <Link
+          href="/"
+          className="flex min-h-[44px] items-center gap-2.5 rounded-lg pr-2"
+          aria-label="Trang chủ PixelVerse"
+        >
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--pv-border)] bg-[var(--pv-surface)]">
+            <Gamepad2 className="h-5 w-5 text-[var(--pv-accent-text)]" aria-hidden="true" />
+          </span>
+          <span className="pv-display text-base font-bold text-[var(--pv-fg)] sm:text-lg">
+            PIXELVERSE
+          </span>
+        </Link>
+
+        <nav aria-label="Điều hướng chính" className="hidden items-center gap-1 md:flex">
+          {NAV_ITEMS.map((item) => {
+            const active = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
+            const Icon = item.icon;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? 'page' : undefined}
+                className={`inline-flex min-h-[44px] items-center gap-2 rounded-lg px-3.5 text-sm font-semibold transition-colors ${
+                  active
+                    ? 'bg-[var(--pv-surface-2)] text-[var(--pv-accent-text)]'
+                    : 'text-[var(--pv-muted)] hover:bg-[var(--pv-surface)] hover:text-[var(--pv-fg)]'
+                }`}
+              >
+                <Icon className="h-4 w-4" aria-hidden="true" />
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <CommandSearch />
+          <ThemeToggle />
+          {user ? (
+            <Link
+              href="/account"
+              className="pv-btn-secondary flex min-h-[44px] items-center gap-2 rounded-lg px-3 text-sm"
+            >
+              {equipped.avatar ? (
+                <SpritePreview
+                  pixels={equipped.avatar.pixels}
+                  size={equipped.avatar.size}
+                  displaySize={24}
+                  label={`Avatar ${user.displayName}`}
+                  className="rounded"
+                />
+              ) : (
+                <User className="h-4 w-4 text-[var(--pv-mint)]" aria-hidden="true" />
+              )}
+              <span className="hidden max-w-[110px] truncate sm:inline">{user.displayName}</span>
+            </Link>
+          ) : (
+            <Link
+              href="/login"
+              className="pv-btn-primary inline-flex min-h-[44px] items-center gap-2 rounded-lg px-3.5 text-sm"
+            >
+              <LogIn className="h-4 w-4" aria-hidden="true" />
+              <span>Đăng nhập</span>
+            </Link>
+          )}
+        </div>
+      </div>
+    </header>
+  );
+}
