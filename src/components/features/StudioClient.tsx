@@ -191,30 +191,36 @@ export function StudioClient() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="pv-display text-2xl font-bold text-[var(--pv-fg)] sm:text-3xl">
             PIXEL SPRITE STUDIO
           </h1>
-          <p className="mt-1 text-sm text-[var(--pv-muted)]">
+          <p className="mt-1.5 text-sm text-[var(--pv-muted)]">
             Vẽ Avatar &amp; Skin nhân vật 16×16 hoặc 32×32, xuất PNG và mang thẳng vào các tựa game PixelVerse.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="pv-surface-2 flex items-center gap-1 rounded-xl p-1" role="group" aria-label="Kích thước lưới vẽ">
           <button
             type="button"
+            aria-pressed={doc.size === 16}
             onClick={() => handleSizeChange(16)}
             className={`min-h-[40px] rounded-lg px-3.5 text-xs font-semibold ${
-              doc.size === 16 ? 'pv-btn-primary' : 'pv-btn-secondary'
+              doc.size === 16
+                ? 'pv-btn-tonal'
+                : 'text-[var(--pv-muted)] hover:bg-[var(--pv-surface)] hover:text-[var(--pv-fg)]'
             }`}
           >
             Lưới 16×16
           </button>
           <button
             type="button"
+            aria-pressed={doc.size === 32}
             onClick={() => handleSizeChange(32)}
             className={`min-h-[40px] rounded-lg px-3.5 text-xs font-semibold ${
-              doc.size === 32 ? 'pv-btn-primary' : 'pv-btn-secondary'
+              doc.size === 32
+                ? 'pv-btn-tonal'
+                : 'text-[var(--pv-muted)] hover:bg-[var(--pv-surface)] hover:text-[var(--pv-fg)]'
             }`}
           >
             Lưới 32×32
@@ -223,58 +229,64 @@ export function StudioClient() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[1.25fr_0.95fr]">
-        {/* Interactive Drawing Grid */}
+        {/* Interactive Drawing Workbench */}
         <div className="pv-surface space-y-4 rounded-2xl p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-1.5" role="toolbar" aria-label="Công cụ vẽ">
               <button
                 type="button"
+                aria-pressed={tool === 'pencil'}
                 onClick={() => setTool('pencil')}
                 aria-label="Bút vẽ"
-                className={`flex h-11 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold ${
-                  tool === 'pencil' ? 'pv-btn-primary' : 'pv-btn-secondary'
+                className={`flex h-11 items-center gap-1.5 rounded-xl px-3 text-xs font-semibold ${
+                  tool === 'pencil' ? 'pv-btn-tonal' : 'pv-btn-secondary'
                 }`}
               >
                 <Pencil className="h-4 w-4" aria-hidden="true" /> Bút
               </button>
               <button
                 type="button"
+                aria-pressed={tool === 'eraser'}
                 onClick={() => setTool('eraser')}
                 aria-label="Tẩy"
-                className={`flex h-11 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold ${
-                  tool === 'eraser' ? 'pv-btn-primary' : 'pv-btn-secondary'
+                className={`flex h-11 items-center gap-1.5 rounded-xl px-3 text-xs font-semibold ${
+                  tool === 'eraser' ? 'pv-btn-tonal' : 'pv-btn-secondary'
                 }`}
               >
                 <Eraser className="h-4 w-4" aria-hidden="true" /> Tẩy
               </button>
               <button
                 type="button"
+                aria-pressed={tool === 'fill'}
                 onClick={() => setTool('fill')}
                 aria-label="Đổ màu vùng"
-                className={`flex h-11 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold ${
-                  tool === 'fill' ? 'pv-btn-primary' : 'pv-btn-secondary'
+                className={`flex h-11 items-center gap-1.5 rounded-xl px-3 text-xs font-semibold ${
+                  tool === 'fill' ? 'pv-btn-tonal' : 'pv-btn-secondary'
                 }`}
               >
                 <PaintBucket className="h-4 w-4" aria-hidden="true" /> Đổ màu
               </button>
+              <span className="mx-0.5 hidden h-6 w-px bg-[var(--pv-border)] sm:inline-block" aria-hidden="true" />
               <button
                 type="button"
+                aria-pressed={mirrorX}
                 onClick={() => setMirrorX((v) => !v)}
                 aria-label="Đối xứng ngang"
                 title="Đối xứng ngang (Mirror X)"
-                className={`flex h-11 w-11 items-center justify-center rounded-lg ${
-                  mirrorX ? 'pv-btn-primary' : 'pv-btn-secondary'
+                className={`flex h-11 w-11 items-center justify-center rounded-xl ${
+                  mirrorX ? 'pv-btn-tonal' : 'pv-btn-secondary'
                 }`}
               >
                 <FlipHorizontal2 className="h-4 w-4" aria-hidden="true" />
               </button>
               <button
                 type="button"
+                aria-pressed={mirrorY}
                 onClick={() => setMirrorY((v) => !v)}
                 aria-label="Đối xứng dọc"
                 title="Đối xứng dọc (Mirror Y)"
-                className={`flex h-11 w-11 items-center justify-center rounded-lg ${
-                  mirrorY ? 'pv-btn-primary' : 'pv-btn-secondary'
+                className={`flex h-11 w-11 items-center justify-center rounded-xl ${
+                  mirrorY ? 'pv-btn-tonal' : 'pv-btn-secondary'
                 }`}
               >
                 <FlipVertical2 className="h-4 w-4" aria-hidden="true" />
@@ -287,7 +299,7 @@ export function StudioClient() {
                 onClick={() => setDoc((d) => undoDocument(d))}
                 disabled={doc.past.length === 0}
                 aria-label="Hoàn tác"
-                className="pv-btn-secondary flex h-11 w-11 items-center justify-center rounded-lg disabled:opacity-40"
+                className="pv-btn-secondary flex h-11 w-11 items-center justify-center rounded-xl disabled:opacity-40"
               >
                 <Undo2 className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -296,7 +308,7 @@ export function StudioClient() {
                 onClick={() => setDoc((d) => redoDocument(d))}
                 disabled={doc.future.length === 0}
                 aria-label="Làm lại"
-                className="pv-btn-secondary flex h-11 w-11 items-center justify-center rounded-lg disabled:opacity-40"
+                className="pv-btn-secondary flex h-11 w-11 items-center justify-center rounded-xl disabled:opacity-40"
               >
                 <Redo2 className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -304,20 +316,20 @@ export function StudioClient() {
                 type="button"
                 onClick={() => setConfirmClear(true)}
                 aria-label="Xóa trắng bảng vẽ"
-                className="pv-btn-secondary flex h-11 w-11 items-center justify-center rounded-lg text-red-400"
+                className="pv-btn-secondary flex h-11 w-11 items-center justify-center rounded-xl text-[var(--pv-danger)] hover:border-[var(--pv-danger)]"
               >
                 <Trash2 className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
           </div>
 
-          {/* Pixel Grid */}
+          {/* Pixel Grid with subtle transparency checkerboard */}
           <div
             data-testid="pixel-studio-grid"
             onPointerUp={() => setIsPointerDown(false)}
             onPointerLeave={() => setIsPointerDown(false)}
             onPointerCancel={() => setIsPointerDown(false)}
-            className="mx-auto grid aspect-square w-full max-w-[min(92vw,440px)] select-none overflow-hidden rounded-lg border border-[var(--pv-border)] bg-[#090C18]"
+            className="pv-checkerboard mx-auto grid aspect-square w-full max-w-[min(92vw,440px)] select-none overflow-hidden rounded-xl border border-[var(--pv-border-strong)] shadow-inner"
             style={{
               gridTemplateColumns: `repeat(${doc.size}, minmax(0, 1fr))`,
               touchAction: 'none',
@@ -340,17 +352,24 @@ export function StudioClient() {
                     if (isPointerDown && tool !== 'fill') paintCell(x, y);
                   }}
                   style={{ backgroundColor: cellColor || 'transparent' }}
-                  className="border-[0.5px] border-white/5 focus:outline-none"
+                  className="border-[0.5px] border-white/[0.06] focus:outline-none"
                 />
               );
             })}
           </div>
 
-          {/* Retro Swatches — 5 cols (>=44px touchable) on phones, 10 cols on sm+ */}
+          {/* Retro Swatches */}
           <div>
             <div className="mb-2 flex items-center justify-between text-xs text-[var(--pv-muted)]">
-              <span>Bảng màu Retro</span>
-              <span className="pv-tabular font-semibold text-[var(--pv-fg)]">{color}</span>
+              <span className="font-semibold">Bảng màu Retro</span>
+              <span className="inline-flex items-center gap-1.5">
+                <span
+                  className="h-3.5 w-3.5 rounded border border-white/25"
+                  style={{ backgroundColor: color }}
+                  aria-hidden="true"
+                />
+                <span className="pv-tabular font-semibold text-[var(--pv-fg)]">{color}</span>
+              </span>
             </div>
             <div className="grid grid-cols-5 gap-2 sm:grid-cols-10 sm:gap-1.5">
               {RETRO_PALETTE.map((swatch) => (
@@ -361,12 +380,13 @@ export function StudioClient() {
                     setColor(swatch);
                     if (tool === 'eraser') setTool('pencil');
                   }}
+                  aria-pressed={color === swatch}
                   aria-label={`Chọn màu ${swatch}`}
                   style={{ backgroundColor: swatch }}
-                  className={`min-h-[44px] w-full rounded-md border sm:min-h-[36px] ${
+                  className={`min-h-[44px] w-full rounded-lg border transition-transform sm:min-h-[36px] ${
                     color === swatch
                       ? 'scale-105 border-white ring-2 ring-[var(--pv-accent)]'
-                      : 'border-[var(--pv-border)]'
+                      : 'border-white/15 hover:scale-105'
                   }`}
                 />
               ))}
@@ -378,10 +398,10 @@ export function StudioClient() {
         <div className="space-y-4">
           <div className="pv-surface space-y-4 rounded-2xl p-5">
             <div className="flex items-center gap-4">
-              <div className="flex h-20 w-20 items-center justify-center rounded-xl border border-[var(--pv-border)] bg-[#090C18]">
+              <div className="pv-checkerboard flex h-20 w-20 shrink-0 items-center justify-center rounded-xl border border-[var(--pv-border)]">
                 <SpritePreview pixels={doc.pixels} size={doc.size} displaySize={64} label="Xem trước Sprite" />
               </div>
-              <div className="flex-1 space-y-2">
+              <div className="min-w-0 flex-1 space-y-2">
                 <label className="block text-xs font-semibold text-[var(--pv-muted)]">
                   Tên tác phẩm
                   <input
@@ -389,19 +409,19 @@ export function StudioClient() {
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     maxLength={40}
-                    className="mt-1 min-h-[44px] w-full rounded-lg border border-[var(--pv-border)] bg-[var(--pv-bg)] px-3 text-sm text-[var(--pv-fg)]"
+                    className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--pv-border)] bg-[var(--pv-bg)] px-3 text-sm text-[var(--pv-fg)]"
                   />
                 </label>
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <label className="block text-xs font-semibold text-[var(--pv-muted)]">
                 Phân loại sử dụng
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value as SpriteCategory)}
-                  className="mt-1 min-h-[44px] w-full rounded-lg border border-[var(--pv-border)] bg-[var(--pv-bg)] px-3 text-sm text-[var(--pv-fg)]"
+                  className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--pv-border)] bg-[var(--pv-bg)] px-3 text-sm text-[var(--pv-fg)]"
                 >
                   <option value="ship">Skin Phi thuyền (Astro)</option>
                   <option value="hero">Skin Nhân vật Hero</option>
@@ -410,7 +430,7 @@ export function StudioClient() {
                 </select>
               </label>
 
-              <label className="flex min-h-[44px] cursor-pointer items-center gap-2 self-end rounded-lg border border-[var(--pv-border)] bg-[var(--pv-surface-2)] px-3 text-xs font-semibold text-[var(--pv-fg)]">
+              <label className="flex min-h-[44px] cursor-pointer items-center gap-2 self-end rounded-xl border border-[var(--pv-border)] bg-[var(--pv-surface-2)] px-3 text-xs font-semibold text-[var(--pv-fg)]">
                 <input
                   type="checkbox"
                   checked={isPublic}
@@ -426,7 +446,7 @@ export function StudioClient() {
                 type="button"
                 onClick={() => void handleSave()}
                 disabled={saving}
-                className="pv-btn-primary inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-lg px-4 text-sm disabled:opacity-50"
+                className="pv-btn-primary inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl px-4 text-sm disabled:opacity-50"
               >
                 <Save className="h-4 w-4" aria-hidden="true" />
                 {saving ? 'Đang lưu...' : user ? 'Lưu lên Cloud' : 'Lưu vào máy'}
@@ -434,7 +454,7 @@ export function StudioClient() {
               <button
                 type="button"
                 onClick={handleExportPng}
-                className="pv-btn-secondary inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-4 text-sm"
+                className="pv-btn-secondary inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl px-4 text-sm"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 Xuất PNG
@@ -455,9 +475,11 @@ export function StudioClient() {
                     setTitle(sp.title);
                     setCategory(sp.category);
                   }}
-                  className="pv-surface-2 flex flex-col items-center gap-1.5 rounded-xl p-2.5 text-center hover:border-[var(--pv-accent)]"
+                  className="pv-surface-2 flex flex-col items-center gap-1.5 rounded-xl p-2.5 text-center transition-colors hover:border-[var(--pv-accent)]"
                 >
-                  <SpritePreview pixels={sp.pixels} size={16} displaySize={44} label={sp.title} />
+                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#080B16]">
+                    <SpritePreview pixels={sp.pixels} size={16} displaySize={40} label={sp.title} />
+                  </div>
                   <span className="line-clamp-1 text-xs font-semibold text-[var(--pv-fg)]">{sp.title}</span>
                 </button>
               ))}
@@ -467,27 +489,35 @@ export function StudioClient() {
       </div>
 
       {/* Saved & Community Gallery */}
-      <section className="pv-surface space-y-4 rounded-2xl p-5">
+      <section className="pv-surface space-y-4 rounded-2xl p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="flex items-center gap-2 text-lg font-bold text-[var(--pv-fg)]">
+          <h2 className="pv-heading flex items-center gap-2 text-lg text-[var(--pv-fg)]">
             <Sparkles className="h-5 w-5 text-[var(--pv-accent-text)]" aria-hidden="true" />
             Thư viện Sprite &amp; Trang bị vào Game
           </h2>
-          <div className="flex gap-1.5">
+          <div className="pv-surface-2 flex gap-1 rounded-xl p-1" role="tablist" aria-label="Nguồn thư viện Sprite">
             <button
               type="button"
+              role="tab"
+              aria-selected={galleryTab === 'community'}
               onClick={() => setGalleryTab('community')}
               className={`min-h-[40px] rounded-lg px-3.5 text-xs font-semibold ${
-                galleryTab === 'community' ? 'pv-btn-primary' : 'pv-btn-secondary'
+                galleryTab === 'community'
+                  ? 'pv-btn-tonal'
+                  : 'text-[var(--pv-muted)] hover:bg-[var(--pv-surface)] hover:text-[var(--pv-fg)]'
               }`}
             >
               Cộng đồng
             </button>
             <button
               type="button"
+              role="tab"
+              aria-selected={galleryTab === 'mine'}
               onClick={() => setGalleryTab('mine')}
               className={`min-h-[40px] rounded-lg px-3.5 text-xs font-semibold ${
-                galleryTab === 'mine' ? 'pv-btn-primary' : 'pv-btn-secondary'
+                galleryTab === 'mine'
+                  ? 'pv-btn-tonal'
+                  : 'text-[var(--pv-muted)] hover:bg-[var(--pv-surface)] hover:text-[var(--pv-fg)]'
               }`}
             >
               Của tôi
@@ -500,11 +530,11 @@ export function StudioClient() {
             Chưa có Sprite nào trong mục này. Hãy vẽ và bấm Lưu để tạo tác phẩm đầu tiên!
           </p>
         ) : (
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
             {cloudSprites.map((sp) => (
               <div key={sp.id} className="pv-surface-2 flex flex-col gap-3 rounded-xl p-3.5">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-lg bg-[#090C18]">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#080B16]">
                     <SpritePreview pixels={sp.pixels} size={sp.size} displaySize={44} label={sp.title} />
                   </div>
                   <div className="min-w-0 flex-1">
@@ -518,21 +548,21 @@ export function StudioClient() {
                   <button
                     type="button"
                     onClick={() => void equipCloudSprite(sp, 'avatar')}
-                    className="pv-btn-secondary min-h-[44px] rounded-md px-1 text-[11px]"
+                    className="pv-btn-secondary min-h-[44px] rounded-lg px-1 text-[11px]"
                   >
                     Avatar
                   </button>
                   <button
                     type="button"
                     onClick={() => void equipCloudSprite(sp, 'ship')}
-                    className="pv-btn-secondary min-h-[44px] rounded-md px-1 text-[11px]"
+                    className="pv-btn-secondary min-h-[44px] rounded-lg px-1 text-[11px]"
                   >
                     Phi thuyền
                   </button>
                   <button
                     type="button"
                     onClick={() => void equipCloudSprite(sp, 'hero')}
-                    className="pv-btn-secondary min-h-[44px] rounded-md px-1 text-[11px]"
+                    className="pv-btn-secondary min-h-[44px] rounded-lg px-1 text-[11px]"
                   >
                     Hero
                   </button>
@@ -544,7 +574,7 @@ export function StudioClient() {
               store.sprites.map((sp) => (
                 <div key={sp.clientRefId} className="pv-surface-2 flex flex-col gap-3 rounded-xl p-3.5">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-lg bg-[#090C18]">
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#080B16]">
                       <SpritePreview pixels={sp.pixels} size={sp.size} displaySize={44} label={sp.title} />
                     </div>
                     <div className="min-w-0 flex-1">
@@ -559,7 +589,7 @@ export function StudioClient() {
                         setSettings({ localEquippedShipId: sp.clientRefId });
                         pushToast(`Đã gắn "${sp.title}" làm Skin Phi thuyền (local)!`, 'success');
                       }}
-                      className="pv-btn-secondary min-h-[36px] rounded-md text-[11px]"
+                      className="pv-btn-secondary min-h-[44px] rounded-lg text-[11px]"
                     >
                       Dùng Phi thuyền
                     </button>
@@ -569,7 +599,7 @@ export function StudioClient() {
                         setSettings({ localEquippedHeroId: sp.clientRefId });
                         pushToast(`Đã gắn "${sp.title}" làm Skin Hero (local)!`, 'success');
                       }}
-                      className="pv-btn-secondary min-h-[36px] rounded-md text-[11px]"
+                      className="pv-btn-secondary min-h-[44px] rounded-lg text-[11px]"
                     >
                       Dùng Hero
                     </button>

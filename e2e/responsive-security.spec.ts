@@ -112,10 +112,10 @@ test.describe('Multi-Screen Responsive & Security Verification', () => {
     expect(swatchBox?.width ?? 0).toBeGreaterThanOrEqual(42);
 
     // Verify VirtualGamepad touch toggle & button size on 360px phone
-    await page.goto('/play/neon-serpent');
+    await page.goto('/play/neon-serpent', { waitUntil: 'networkidle' });
     const padToggle = page.getByRole('button', { name: 'Ẩn hiện tay cầm cảm ứng' });
     const gamepad = page.getByLabel('Tay cầm điều khiển cảm ứng');
-    if (!(await gamepad.isVisible())) {
+    if ((await padToggle.getAttribute('aria-pressed')) !== 'true') {
       await padToggle.click();
     }
     await expect(gamepad).toBeVisible();

@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { UserPlus, CheckCircle2, Circle } from 'lucide-react';
+import { UserPlus, CheckCircle2, Circle, Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { useToast } from '@/components/ui/ToastProvider';
 
@@ -16,6 +16,7 @@ export function RegisterClient() {
   const [username, setUsername] = useState('');
   const [displayName, setDisplayName] = useState('');
   const [password, setPassword] = useState('');
+  const [showPw, setShowPw] = useState(false);
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
@@ -55,14 +56,17 @@ export function RegisterClient() {
 
   return (
     <div className="mx-auto max-w-lg">
-      <form onSubmit={(e) => void handleSubmit(e)} className="pv-surface space-y-4 rounded-2xl p-6 sm:p-8">
-        <h1 className="pv-display text-2xl font-bold text-[var(--pv-fg)]">TẠO TÀI KHOẢN PIXELVERSE</h1>
+      <form onSubmit={(e) => void handleSubmit(e)} className="pv-surface space-y-4 rounded-3xl p-6 sm:p-8">
+        <h1 className="pv-heading text-2xl text-[var(--pv-fg)]">Tạo tài khoản PixelVerse</h1>
         <p className="text-sm text-[var(--pv-muted)]">
           Miễn phí 100% — lưu bảng xếp hạng, thành tựu và bộ sưu tập Pixel Sprite trên Cloud.
         </p>
 
         {error && (
-          <div className="rounded-lg border border-red-500/40 bg-red-500/10 px-3.5 py-2.5 text-xs font-semibold text-red-400">
+          <div
+            role="alert"
+            className="rounded-xl border border-[var(--pv-danger)]/40 bg-[var(--pv-danger-soft)] px-3.5 py-2.5 text-xs font-semibold text-[var(--pv-danger)]"
+          >
             {error}
           </div>
         )}
@@ -71,11 +75,12 @@ export function RegisterClient() {
           Tên hiển thị
           <input
             type="text"
+            autoComplete="name"
             required
             value={displayName}
             onChange={(e) => setDisplayName(e.target.value)}
             placeholder="Ví dụ: Minh Khôi"
-            className="mt-1 min-h-[44px] w-full rounded-lg border border-[var(--pv-border)] bg-[var(--pv-bg)] px-3 text-sm text-[var(--pv-fg)]"
+            className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--pv-border)] bg-[var(--pv-bg)] px-3 text-sm text-[var(--pv-fg)]"
           />
         </label>
 
@@ -83,11 +88,12 @@ export function RegisterClient() {
           Tên người dùng (username)
           <input
             type="text"
+            autoComplete="username"
             required
             value={username}
             onChange={(e) => setUsername(e.target.value)}
             placeholder="pixel_hero_01"
-            className="mt-1 min-h-[44px] w-full rounded-lg border border-[var(--pv-border)] bg-[var(--pv-bg)] px-3 text-sm text-[var(--pv-fg)]"
+            className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--pv-border)] bg-[var(--pv-bg)] px-3 text-sm text-[var(--pv-fg)]"
           />
         </label>
 
@@ -95,33 +101,44 @@ export function RegisterClient() {
           Email
           <input
             type="email"
+            autoComplete="email"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="ban@example.com"
-            className="mt-1 min-h-[44px] w-full rounded-lg border border-[var(--pv-border)] bg-[var(--pv-bg)] px-3 text-sm text-[var(--pv-fg)]"
+            className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--pv-border)] bg-[var(--pv-bg)] px-3 text-sm text-[var(--pv-fg)]"
           />
         </label>
 
         <label className="block text-xs font-semibold text-[var(--pv-muted)]">
           Mật khẩu
-          <input
-            type="password"
-            required
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="Tối thiểu 8 ký tự gồm chữ và số"
-            className="mt-1 min-h-[44px] w-full rounded-lg border border-[var(--pv-border)] bg-[var(--pv-bg)] px-3 text-sm text-[var(--pv-fg)]"
-          />
+          <div className="relative mt-1">
+            <input
+              type={showPw ? 'text' : 'password'}
+              autoComplete="new-password"
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Tối thiểu 8 ký tự gồm chữ và số"
+              className="min-h-[44px] w-full rounded-xl border border-[var(--pv-border)] bg-[var(--pv-bg)] pr-11 pl-3 text-sm text-[var(--pv-fg)]"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPw((v) => !v)}
+              aria-label={showPw ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+              className="absolute top-0 right-0 flex h-11 w-11 items-center justify-center text-[var(--pv-muted)] hover:text-[var(--pv-fg)]"
+            >
+              {showPw ? <EyeOff className="h-4 w-4" aria-hidden="true" /> : <Eye className="h-4 w-4" aria-hidden="true" />}
+            </button>
+          </div>
         </label>
 
-        {/* Password Strength Meter */}
         <div className="space-y-2">
           <div className="grid grid-cols-4 gap-1.5">
             {[1, 2, 3, 4].map((step) => (
               <div
                 key={step}
-                className={`h-1.5 rounded-full ${
+                className={`h-1.5 rounded-full transition-colors ${
                   strength >= step
                     ? strength >= 3
                       ? 'bg-[var(--pv-mint)]'
@@ -131,13 +148,13 @@ export function RegisterClient() {
               />
             ))}
           </div>
-          <ul className="grid grid-cols-2 gap-1 text-[11px] text-[var(--pv-muted)]">
+          <ul className="grid grid-cols-1 gap-1 text-[11px] text-[var(--pv-muted)] sm:grid-cols-2">
             {checks.map((c) => (
               <li key={c.label} className="flex items-center gap-1.5">
                 {c.ok ? (
-                  <CheckCircle2 className="h-3.5 w-3.5 text-[var(--pv-mint)]" aria-hidden="true" />
+                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[var(--pv-mint)]" aria-hidden="true" />
                 ) : (
-                  <Circle className="h-3.5 w-3.5 opacity-40" aria-hidden="true" />
+                  <Circle className="h-3.5 w-3.5 shrink-0 opacity-40" aria-hidden="true" />
                 )}
                 <span>{c.label}</span>
               </li>

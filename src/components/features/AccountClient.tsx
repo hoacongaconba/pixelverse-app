@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { CloudUpload, LogOut, ShieldAlert, KeyRound, UserCheck, Trash2 } from 'lucide-react';
+import { CloudUpload, LogOut, ShieldAlert, KeyRound, UserCheck, Trash2, User } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { useLocalArcadeStore } from '@/hooks/useLocalArcadeStore';
 import { useToast } from '@/components/ui/ToastProvider';
@@ -38,7 +38,7 @@ interface AccountStatsPayload {
 }
 
 export function AccountClient() {
-  const { user, loading, refreshUser, logout } = useAuth();
+  const { user, equipped, loading, refreshUser, logout } = useAuth();
   const { pendingScores, pendingSprites, markAllSynced } = useLocalArcadeStore();
   const { pushToast } = useToast();
 
@@ -160,21 +160,24 @@ export function AccountClient() {
   };
 
   if (loading) {
-    return <div className="pv-surface h-64 animate-pulse rounded-2xl" />;
+    return <div className="pv-surface h-64 animate-pulse rounded-3xl" />;
   }
 
   if (!user) {
     return (
-      <div className="pv-surface mx-auto max-w-lg rounded-2xl p-8 text-center">
-        <h1 className="pv-display text-2xl font-bold text-[var(--pv-fg)]">HỒ SƠ PIXELVERSE</h1>
-        <p className="mt-2 text-sm text-[var(--pv-muted)]">
+      <div className="pv-surface mx-auto max-w-lg rounded-3xl p-8 text-center">
+        <span className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--pv-accent-soft)] text-[var(--pv-accent-text)]">
+          <User className="h-7 w-7" aria-hidden="true" />
+        </span>
+        <h1 className="pv-heading text-2xl text-[var(--pv-fg)]">Hồ sơ PixelVerse</h1>
+        <p className="mt-2 text-sm leading-relaxed text-[var(--pv-muted)]">
           Đăng nhập hoặc dùng tài khoản Demo 1 chạm để lưu điểm lên bảng xếp hạng toàn cầu, mở khóa 18 thành tựu và đồng bộ Skin giữa Web &amp; App.
         </p>
-        <div className="mt-6 flex justify-center gap-3">
-          <Link href="/login" className="pv-btn-primary inline-flex min-h-[44px] items-center rounded-lg px-5 text-sm">
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <Link href="/login" className="pv-btn-primary inline-flex min-h-[46px] items-center rounded-xl px-6 text-sm">
             Đăng nhập
           </Link>
-          <Link href="/register" className="pv-btn-secondary inline-flex min-h-[44px] items-center rounded-lg px-5 text-sm">
+          <Link href="/register" className="pv-btn-secondary inline-flex min-h-[46px] items-center rounded-xl px-6 text-sm">
             Tạo tài khoản
           </Link>
         </div>
@@ -186,20 +189,34 @@ export function AccountClient() {
 
   return (
     <div className="space-y-6">
-      <div className="pv-surface flex flex-wrap items-center justify-between gap-4 rounded-2xl p-6">
-        <div>
-          <h1 className="pv-display text-2xl font-bold text-[var(--pv-fg)]">
-            {user.displayName}
-          </h1>
-          <p className="mt-1 text-sm text-[var(--pv-muted)]">
-            @{user.username} • {user.email}
-            {user.isDemo ? ' • Tài khoản Demo dùng chung' : ''}
-          </p>
+      <div className="pv-surface flex flex-wrap items-center justify-between gap-4 rounded-3xl p-5 sm:p-6">
+        <div className="flex items-center gap-4">
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[var(--pv-border)] bg-[#080B16]">
+            {equipped.avatar ? (
+              <SpritePreview
+                pixels={equipped.avatar.pixels}
+                size={equipped.avatar.size}
+                displaySize={44}
+                label={`Avatar ${user.displayName}`}
+              />
+            ) : (
+              <User className="h-6 w-6 text-[var(--pv-mint)]" aria-hidden="true" />
+            )}
+          </div>
+          <div>
+            <h1 className="pv-heading text-2xl text-[var(--pv-fg)]">
+              {user.displayName}
+            </h1>
+            <p className="mt-0.5 text-sm text-[var(--pv-muted)]">
+              @{user.username} • {user.email}
+              {user.isDemo ? ' • Tài khoản Demo dùng chung' : ''}
+            </p>
+          </div>
         </div>
         <button
           type="button"
           onClick={() => void logout()}
-          className="pv-btn-secondary inline-flex min-h-[44px] items-center gap-2 rounded-lg px-4 text-sm"
+          className="pv-btn-secondary inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 text-sm"
         >
           <LogOut className="h-4 w-4" aria-hidden="true" />
           Đăng xuất
@@ -207,7 +224,7 @@ export function AccountClient() {
       </div>
 
       {user.isDemo && (
-        <div className="pv-surface-2 flex items-start gap-3 rounded-xl p-4 text-sm text-[var(--pv-fg)]">
+        <div className="flex items-start gap-3 rounded-2xl border border-[var(--pv-accent-ring)] bg-[var(--pv-accent-soft)] p-4 text-sm text-[var(--pv-fg)]">
           <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[var(--pv-accent-text)]" aria-hidden="true" />
           <p>
             Bạn đang trải nghiệm <strong>tài khoản Demo dùng chung</strong>. Các thao tác đổi tên, đổi mật khẩu và đồng bộ dữ liệu khách được khóa bảo vệ — hãy đăng ký tài khoản riêng miễn phí để lưu tiến trình cá nhân vĩnh viễn.
@@ -215,9 +232,8 @@ export function AccountClient() {
         </div>
       )}
 
-      {/* Pending Offline Sync Banner */}
       {pendingCount > 0 && (
-        <div className="pv-surface flex flex-wrap items-center justify-between gap-3 rounded-xl p-4">
+        <div className="pv-surface flex flex-wrap items-center justify-between gap-3 rounded-2xl p-4">
           <p className="text-sm text-[var(--pv-fg)]">
             Có <strong className="pv-tabular text-[var(--pv-accent-text)]">{pendingCount}</strong> dữ liệu chơi offline trên máy chưa đồng bộ lên Cloud.
           </p>
@@ -225,7 +241,7 @@ export function AccountClient() {
             type="button"
             disabled={syncing || user.isDemo}
             onClick={() => void handleSyncGuest()}
-            className="pv-btn-primary inline-flex min-h-[44px] items-center gap-2 rounded-lg px-4 text-sm disabled:opacity-50"
+            className="pv-btn-primary inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 text-sm disabled:opacity-50"
           >
             <CloudUpload className="h-4 w-4" aria-hidden="true" />
             {syncing ? 'Đang đồng bộ...' : 'Đồng bộ lên Cloud'}
@@ -233,32 +249,31 @@ export function AccountClient() {
         </div>
       )}
 
-      {/* Summary & Sparkline */}
       {stats && (
         <div className="grid gap-5 lg:grid-cols-[1fr_1.1fr]">
           <div className="pv-surface space-y-4 rounded-2xl p-5">
             <h2 className="text-base font-bold text-[var(--pv-fg)]">Thống kê Arcade</h2>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               <div className="pv-surface-2 rounded-xl p-3">
-                <div className="text-[11px] text-[var(--pv-muted)]">ARCADE RP</div>
+                <div className="text-[11px] font-semibold text-[var(--pv-muted)]">ARCADE RP</div>
                 <div className="pv-tabular mt-1 text-xl font-bold text-[var(--pv-accent-text)]">
                   {stats.summary.arcadeRp.toLocaleString('vi-VN')}
                 </div>
               </div>
               <div className="pv-surface-2 rounded-xl p-3">
-                <div className="text-[11px] text-[var(--pv-muted)]">SỐ VÁN</div>
+                <div className="text-[11px] font-semibold text-[var(--pv-muted)]">SỐ VÁN</div>
                 <div className="pv-tabular mt-1 text-xl font-bold text-[var(--pv-fg)]">
                   {stats.summary.totalRuns}
                 </div>
               </div>
               <div className="pv-surface-2 rounded-xl p-3">
-                <div className="text-[11px] text-[var(--pv-muted)]">THÀNH TỰU</div>
+                <div className="text-[11px] font-semibold text-[var(--pv-muted)]">THÀNH TỰU</div>
                 <div className="pv-tabular mt-1 text-xl font-bold text-[var(--pv-mint)]">
                   {stats.summary.achievementsCount}/18
                 </div>
               </div>
               <div className="pv-surface-2 rounded-xl p-3">
-                <div className="text-[11px] text-[var(--pv-muted)]">SPRITE</div>
+                <div className="text-[11px] font-semibold text-[var(--pv-muted)]">SPRITE</div>
                 <div className="pv-tabular mt-1 text-xl font-bold text-[var(--pv-fg)]">
                   {stats.summary.spritesCount}
                 </div>
@@ -275,9 +290,16 @@ export function AccountClient() {
                 <Link
                   key={g.slug}
                   href={`/play/${g.slug}`}
-                  className="pv-surface-2 flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm hover:border-[var(--pv-accent)]"
+                  className="pv-surface-2 flex min-h-[46px] items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-sm transition-colors hover:border-[var(--pv-accent)]"
                 >
-                  <span className="font-semibold text-[var(--pv-fg)]">{g.title}</span>
+                  <span className="flex min-w-0 items-center gap-2 font-semibold text-[var(--pv-fg)]">
+                    <span
+                      className="h-2 w-2 shrink-0 rounded-full"
+                      style={{ backgroundColor: g.accentHex }}
+                      aria-hidden="true"
+                    />
+                    <span className="truncate">{g.title}</span>
+                  </span>
                   <span className="pv-tabular font-bold text-[var(--pv-mint)]">
                     {(stats.bestByGame[g.slug] ?? 0).toLocaleString('vi-VN')}
                   </span>
@@ -288,7 +310,6 @@ export function AccountClient() {
         </div>
       )}
 
-      {/* My Sprites */}
       {stats && stats.sprites.length > 0 && (
         <section className="pv-surface space-y-3 rounded-2xl p-5">
           <div className="flex items-center justify-between">
@@ -301,7 +322,7 @@ export function AccountClient() {
             {stats.sprites.map((sp) => (
               <div key={sp.id} className="pv-surface-2 flex items-center justify-between gap-2 rounded-xl p-3">
                 <div className="flex min-w-0 items-center gap-2.5">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#090C18]">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[#080B16]">
                     <SpritePreview pixels={sp.pixels} size={sp.size} displaySize={40} label={sp.title} />
                   </div>
                   <div className="min-w-0">
@@ -313,7 +334,7 @@ export function AccountClient() {
                   type="button"
                   onClick={() => setDeleteSpriteId(sp.id)}
                   aria-label={`Xóa sprite ${sp.title}`}
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-red-400 hover:bg-red-500/10"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[var(--pv-danger)] hover:bg-[var(--pv-danger-soft)]"
                 >
                   <Trash2 className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -323,7 +344,6 @@ export function AccountClient() {
         </section>
       )}
 
-      {/* Profile & Password Settings */}
       <div className="grid gap-5 md:grid-cols-2">
         <form onSubmit={(e) => void handleProfileSave(e)} className="pv-surface space-y-4 rounded-2xl p-5">
           <h2 className="flex items-center gap-2 text-base font-bold text-[var(--pv-fg)]">
@@ -334,17 +354,18 @@ export function AccountClient() {
             Tên hiển thị
             <input
               type="text"
+              autoComplete="name"
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
               disabled={user.isDemo}
               maxLength={40}
-              className="mt-1 min-h-[44px] w-full rounded-lg border border-[var(--pv-border)] bg-[var(--pv-bg)] px-3 text-sm text-[var(--pv-fg)] disabled:opacity-50"
+              className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--pv-border)] bg-[var(--pv-bg)] px-3 text-sm text-[var(--pv-fg)] disabled:opacity-50"
             />
           </label>
           <button
             type="submit"
             disabled={user.isDemo}
-            className="pv-btn-primary min-h-[44px] rounded-lg px-5 text-sm disabled:opacity-50"
+            className="pv-btn-primary min-h-[44px] rounded-xl px-5 text-sm disabled:opacity-50"
           >
             Lưu tên mới
           </button>
@@ -359,26 +380,28 @@ export function AccountClient() {
             Mật khẩu hiện tại
             <input
               type="password"
+              autoComplete="current-password"
               value={currentPassword}
               onChange={(e) => setCurrentPassword(e.target.value)}
               disabled={user.isDemo}
-              className="mt-1 min-h-[44px] w-full rounded-lg border border-[var(--pv-border)] bg-[var(--pv-bg)] px-3 text-sm text-[var(--pv-fg)] disabled:opacity-50"
+              className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--pv-border)] bg-[var(--pv-bg)] px-3 text-sm text-[var(--pv-fg)] disabled:opacity-50"
             />
           </label>
           <label className="block text-xs font-semibold text-[var(--pv-muted)]">
             Mật khẩu mới (tối thiểu 8 ký tự gồm chữ và số)
             <input
               type="password"
+              autoComplete="new-password"
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
               disabled={user.isDemo}
-              className="mt-1 min-h-[44px] w-full rounded-lg border border-[var(--pv-border)] bg-[var(--pv-bg)] px-3 text-sm text-[var(--pv-fg)] disabled:opacity-50"
+              className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--pv-border)] bg-[var(--pv-bg)] px-3 text-sm text-[var(--pv-fg)] disabled:opacity-50"
             />
           </label>
           <button
             type="submit"
             disabled={user.isDemo}
-            className="pv-btn-primary min-h-[44px] rounded-lg px-5 text-sm disabled:opacity-50"
+            className="pv-btn-primary min-h-[44px] rounded-xl px-5 text-sm disabled:opacity-50"
           >
             Cập nhật mật khẩu
           </button>

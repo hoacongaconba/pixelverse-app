@@ -10,37 +10,51 @@
 [data-theme="dark"] {
   color-scheme: dark;
   --pv-bg: #07080f;
-  --pv-surface: #101322;
-  --pv-surface-2: #161b30;
-  --pv-border: #232946;
+  --pv-surface: #0f1322;
+  --pv-surface-2: #161c31;
+  --pv-border: #232b45;
+  --pv-border-strong: #36436a;
   --pv-fg: #f8fafc;
-  --pv-muted: #94a3b8;
+  --pv-muted: #9ca8c2;
   --pv-accent: #f59e0b;
   --pv-accent-hover: #fbbf24;
   --pv-accent-ink: #09090b;
   --pv-accent-text: #fbbf24;
+  --pv-accent-soft: rgba(245, 158, 11, 0.14);
+  --pv-accent-ring: rgba(245, 158, 11, 0.42);
   --pv-mint: #10b981;
   --pv-mint-ink: #052e16;
+  --pv-mint-soft: rgba(16, 185, 129, 0.14);
   --pv-danger: #ef4444;
-  --pv-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+  --pv-danger-soft: rgba(239, 68, 68, 0.14);
+  --pv-shadow: 0 12px 28px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  --pv-shadow-hover: 0 18px 36px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --pv-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 [data-theme="light"] {
   color-scheme: light;
-  --pv-bg: #f4f6fa;
+  --pv-bg: #f4f6fb;
   --pv-surface: #ffffff;
-  --pv-surface-2: #e8edf5;
-  --pv-border: #cbd5e1;
+  --pv-surface-2: #eaeff7;
+  --pv-border: #d2dbe9;
+  --pv-border-strong: #94a3b8;
   --pv-fg: #0f172a;
   --pv-muted: #475569;
   --pv-accent: #b45309;
   --pv-accent-hover: #92400e;
   --pv-accent-ink: #ffffff;
   --pv-accent-text: #92400e;
+  --pv-accent-soft: rgba(180, 83, 9, 0.1);
+  --pv-accent-ring: rgba(180, 83, 9, 0.38);
   --pv-mint: #047857;
   --pv-mint-ink: #ffffff;
+  --pv-mint-soft: rgba(4, 120, 87, 0.1);
   --pv-danger: #dc2626;
-  --pv-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+  --pv-danger-soft: rgba(220, 38, 38, 0.1);
+  --pv-shadow: 0 8px 22px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --pv-shadow-hover: 0 16px 32px rgba(15, 23, 42, 0.11), 0 2px 6px rgba(15, 23, 42, 0.06);
+  --pv-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html {
@@ -49,8 +63,9 @@ html {
 
 body {
   background-color: var(--pv-bg);
-  background-image: radial-gradient(circle at 18% 0%, rgba(245, 158, 11, 0.08), transparent 40%),
-    radial-gradient(circle at 86% 10%, rgba(16, 185, 129, 0.07), transparent 42%);
+  background-image:
+    radial-gradient(circle at 16% 0%, rgba(245, 158, 11, 0.075), transparent 38%),
+    radial-gradient(circle at 86% 6%, rgba(16, 185, 129, 0.065), transparent 40%);
   background-attachment: fixed;
   color: var(--pv-fg);
   font-family: var(--font-sans);
@@ -60,10 +75,25 @@ body {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
+[data-theme="light"] body {
+  background-image:
+    radial-gradient(circle at 16% 0%, rgba(180, 83, 9, 0.05), transparent 36%),
+    radial-gradient(circle at 86% 6%, rgba(4, 120, 87, 0.05), transparent 38%);
+}
+
 h1,
 h2,
 h3 {
   text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a,
+button {
+  touch-action: manipulation;
 }
 
 ::selection {
@@ -94,9 +124,10 @@ select {
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--pv-muted);
+  background: var(--pv-border-strong);
 }
 
+/* Surfaces */
 .pv-surface {
   background-color: var(--pv-surface);
   border: 1px solid var(--pv-border);
@@ -108,26 +139,21 @@ select {
   border: 1px solid var(--pv-border);
 }
 
+/* Button & Control Hierarchy */
 .pv-btn-primary {
   background-color: var(--pv-accent);
   color: var(--pv-accent-ink);
   font-weight: 700;
-  transition: background-color 150ms ease, transform 120ms ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 4px 12px rgba(245, 158, 11, 0.22);
+  transition: background-color 150ms var(--pv-ease-out), transform 120ms var(--pv-ease-out), box-shadow 180ms var(--pv-ease-out);
 }
-@media (hover: hover) {
-  .pv-btn-primary:hover {
-    background-color: var(--pv-accent-hover);
-  }
-  .pv-btn-secondary:hover {
-    border-color: var(--pv-accent);
-  }
-  .pv-card-interactive:hover {
-    transform: translateY(-2px);
-    border-color: var(--pv-accent);
-  }
-}
-.pv-btn-primary:active {
-  transform: translateY(1px);
+
+.pv-btn-tonal {
+  background-color: var(--pv-accent-soft);
+  color: var(--pv-accent-text);
+  border: 1px solid var(--pv-accent-ring);
+  font-weight: 700;
+  transition: background-color 150ms var(--pv-ease-out), border-color 150ms var(--pv-ease-out), color 150ms var(--pv-ease-out);
 }
 
 .pv-btn-secondary {
@@ -135,16 +161,76 @@ select {
   color: var(--pv-fg);
   border: 1px solid var(--pv-border);
   font-weight: 600;
-  transition: border-color 150ms ease, background-color 150ms ease;
+  transition: border-color 150ms var(--pv-ease-out), background-color 150ms var(--pv-ease-out), color 150ms var(--pv-ease-out);
+}
+
+@media (hover: hover) {
+  .pv-btn-primary:hover:not(:disabled) {
+    background-color: var(--pv-accent-hover);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 6px 18px rgba(245, 158, 11, 0.3);
+  }
+  .pv-btn-tonal:hover:not(:disabled) {
+    border-color: var(--pv-accent);
+  }
+  .pv-btn-secondary:hover:not(:disabled) {
+    border-color: var(--pv-border-strong);
+  }
+  .pv-card-interactive:hover {
+    border-color: var(--pv-border-strong);
+    box-shadow: var(--pv-shadow-hover);
+  }
+  .pv-card-interactive:hover .pv-card-lift {
+    transform: translateY(-2px);
+  }
+}
+
+.pv-btn-primary:active:not(:disabled),
+.pv-btn-tonal:active:not(:disabled),
+.pv-btn-secondary:active:not(:disabled) {
+  transform: scale(0.985);
 }
 
 .pv-card-interactive {
-  transition: transform 150ms ease, border-color 150ms ease;
+  transition: border-color 180ms var(--pv-ease-out), box-shadow 220ms var(--pv-ease-out);
 }
 
+.pv-card-lift {
+  transition: transform 220ms var(--pv-ease-out);
+}
+
+/* Typography Roles */
+.pv-heading {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.16;
+}
+
+.pv-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.pv-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pixel Canvas & Arcade Stage */
 .pv-pixel-canvas {
   image-rendering: pixelated;
   image-rendering: crisp-edges;
+}
+
+.pv-checkerboard {
+  background-color: #0b0f1d;
+  background-image:
+    linear-gradient(45deg, rgba(255, 255, 255, 0.045) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255, 255, 255, 0.045) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.045) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.045) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
 }
 
 .pv-stage-canvas {
@@ -166,40 +252,65 @@ select {
   }
 }
 
-.pv-tabular {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-}
-
-.pv-display {
-  font-family: var(--font-display);
-  letter-spacing: -0.02em;
-}
-
-.pv-card-virtual {
-  content-visibility: auto;
-  contain-intrinsic-size: 280px 320px;
-}
-
 .pv-crt-overlay {
   pointer-events: none;
   background-image: repeating-linear-gradient(
     to bottom,
-    rgba(0, 0, 0, 0.22) 0px,
-    rgba(0, 0, 0, 0.22) 1px,
+    rgba(0, 0, 0, 0.24) 0px,
+    rgba(0, 0, 0, 0.24) 1px,
     transparent 1px,
     transparent 3px
   );
 }
 
+.pv-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.375rem;
+  border: 1px solid var(--pv-border-strong);
+  background-color: var(--pv-surface-2);
+  padding: 0.125rem 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--pv-fg);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.22);
+}
+
+@keyframes pvDrawerIn {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.pv-drawer-in {
+  animation: pvDrawerIn 240ms var(--pv-ease-out) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-pulse {
+  .animate-pulse,
+  .pv-drawer-in {
     animation: none;
   }
-  .pv-card-interactive {
-    transition: border-color 150ms ease;
+  .pv-card-interactive,
+  .pv-card-lift,
+  .pv-btn-primary,
+  .pv-btn-tonal,
+  .pv-btn-secondary {
+    transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
   }
-  .pv-card-interactive:hover {
+  .pv-card-interactive:hover .pv-card-lift {
+    transform: none;
+  }
+  .pv-btn-primary:active:not(:disabled),
+  .pv-btn-tonal:active:not(:disabled),
+  .pv-btn-secondary:active:not(:disabled) {
     transform: none;
   }
 }

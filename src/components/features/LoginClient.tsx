@@ -59,13 +59,13 @@ export function LoginClient() {
 
   return (
     <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
-      <div className="pv-surface flex flex-col justify-between rounded-2xl p-6 sm:p-8">
+      <div className="pv-surface flex flex-col justify-between rounded-3xl p-6 sm:p-8">
         <div className="space-y-4">
-          <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--pv-surface-2)]">
-            <Gamepad2 className="h-6 w-6 text-[var(--pv-accent-text)]" aria-hidden="true" />
+          <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--pv-accent-soft)] text-[var(--pv-accent-text)]">
+            <Gamepad2 className="h-6 w-6" aria-hidden="true" />
           </span>
-          <h1 className="pv-display text-2xl font-bold text-[var(--pv-fg)]">
-            CHÀO MỪNG TRỞ LẠI PIXELVERSE
+          <h1 className="pv-heading text-2xl text-[var(--pv-fg)] sm:text-3xl">
+            Chào mừng trở lại PixelVerse
           </h1>
           <p className="text-sm leading-relaxed text-[var(--pv-muted)]">
             Lưu điểm cao lên bảng xếp hạng toàn cầu, mở khóa 18 thành tựu Arcade RP và đồng bộ Skin Phi thuyền / Hero bạn tự vẽ trên cả Web &amp; App di động.
@@ -80,19 +80,22 @@ export function LoginClient() {
             type="button"
             disabled={submitting}
             onClick={() => void handleDemo()}
-            className="pv-btn-secondary flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl text-sm"
+            className="pv-btn-tonal flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl text-sm disabled:opacity-50"
           >
-            <Zap className="h-4 w-4 text-[var(--pv-accent-text)]" aria-hidden="true" />
+            <Zap className="h-4 w-4" aria-hidden="true" />
             Vào nhanh bằng Tài khoản Demo (1 chạm)
           </button>
         </div>
       </div>
 
-      <form onSubmit={(e) => void handleSubmit(e)} className="pv-surface space-y-4 rounded-2xl p-6 sm:p-8">
-        <h2 className="text-xl font-bold text-[var(--pv-fg)]">Đăng nhập</h2>
+      <form onSubmit={(e) => void handleSubmit(e)} className="pv-surface space-y-4 rounded-3xl p-6 sm:p-8">
+        <h2 className="pv-heading text-xl text-[var(--pv-fg)]">Đăng nhập</h2>
 
         {error && (
-          <div className="rounded-lg border border-red-500/40 bg-red-500/10 px-3.5 py-2.5 text-xs font-semibold text-red-400">
+          <div
+            role="alert"
+            className="rounded-xl border border-[var(--pv-danger)]/40 bg-[var(--pv-danger-soft)] px-3.5 py-2.5 text-xs font-semibold text-[var(--pv-danger)]"
+          >
             {error}
           </div>
         )}
@@ -101,11 +104,12 @@ export function LoginClient() {
           Email
           <input
             type="email"
+            autoComplete="email"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="ban@example.com"
-            className="mt-1 min-h-[44px] w-full rounded-lg border border-[var(--pv-border)] bg-[var(--pv-bg)] px-3 text-sm text-[var(--pv-fg)]"
+            className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--pv-border)] bg-[var(--pv-bg)] px-3 text-sm text-[var(--pv-fg)]"
           />
         </label>
 
@@ -114,11 +118,12 @@ export function LoginClient() {
           <div className="relative mt-1">
             <input
               type={showPw ? 'text' : 'password'}
+              autoComplete="current-password"
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Nhập mật khẩu"
-              className="min-h-[44px] w-full rounded-lg border border-[var(--pv-border)] bg-[var(--pv-bg)] pr-11 pl-3 text-sm text-[var(--pv-fg)]"
+              className="min-h-[44px] w-full rounded-xl border border-[var(--pv-border)] bg-[var(--pv-bg)] pr-11 pl-3 text-sm text-[var(--pv-fg)]"
             />
             <button
               type="button"

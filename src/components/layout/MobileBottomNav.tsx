@@ -18,7 +18,7 @@ export function MobileBottomNav() {
   return (
     <nav
       aria-label="Điều hướng di động"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--pv-border)] bg-[var(--pv-bg)]/95 pb-[env(safe-area-inset-bottom,0px)] backdrop-blur-sm lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--pv-border)] bg-[var(--pv-bg)]/95 pb-[env(safe-area-inset-bottom,0px)] backdrop-blur-md lg:hidden"
     >
       <div className="grid grid-cols-5">
         {MOBILE_TABS.map((tab) => {
@@ -29,10 +29,16 @@ export function MobileBottomNav() {
               key={tab.href}
               href={tab.href}
               aria-current={active ? 'page' : undefined}
-              className={`flex min-h-[54px] flex-col items-center justify-center gap-0.5 text-[11px] font-semibold ${
-                active ? 'text-[var(--pv-accent-text)]' : 'text-[var(--pv-muted)]'
+              className={`relative flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-colors ${
+                active ? 'text-[var(--pv-accent-text)]' : 'text-[var(--pv-muted)] hover:text-[var(--pv-fg)]'
               }`}
             >
+              {active && (
+                <span
+                  className="absolute top-0 h-0.5 w-8 rounded-full bg-[var(--pv-accent)]"
+                  aria-hidden="true"
+                />
+              )}
               <Icon className="h-5 w-5" aria-hidden="true" />
               <span>{tab.label}</span>
             </Link>

@@ -74,7 +74,6 @@ export function GameCanvasStage({
   const pausedRef = useRef(paused);
   pausedRef.current = paused;
 
-  // Keep synth settings synchronized
   useEffect(() => {
     if (!synthRef.current) synthRef.current = new ChiptuneSynth();
     synthRef.current.setConfig(soundEnabled, soundVolume);
@@ -87,7 +86,6 @@ export function GameCanvasStage({
     };
   }, []);
 
-  // Auto-show touch pad on coarse pointer (mobile/tablet)
   useEffect(() => {
     if (typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches) {
       setShowTouchPad(true);
@@ -121,7 +119,6 @@ export function GameCanvasStage({
     initGame(seed);
   }, [initGame, seed]);
 
-  // Keyboard listener (ignores inputs inside form elements)
   useEffect(() => {
     const isTypingTarget = (target: EventTarget | null) => {
       if (!(target instanceof HTMLElement)) return false;
@@ -177,7 +174,6 @@ export function GameCanvasStage({
     };
   }, [adapter, initGame, mode, seed, onToggleSound]);
 
-  // Fixed-timestep 60Hz animation loop with clean teardown
   useEffect(() => {
     let hudTickCounter = 0;
 
@@ -249,54 +245,54 @@ export function GameCanvasStage({
 
   return (
     <div ref={stageWrapperRef} className="space-y-3">
-      {/* Compact Multi-Screen HUD Bar */}
-      <div className="pv-surface flex flex-col gap-2.5 rounded-xl px-3 py-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-4 sm:py-3">
-        <div className="grid grid-cols-4 gap-2 text-sm sm:flex sm:flex-wrap sm:items-center sm:gap-4">
-          <div>
-            <span className="block text-[10px] font-semibold text-[var(--pv-muted)] sm:text-[11px]">ĐIỂM</span>
+      {/* Recessed Telemetry HUD + Touch-Safe Toolbar */}
+      <div className="pv-surface flex flex-col gap-3 rounded-2xl p-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-4 sm:py-3">
+        <div className="grid grid-cols-4 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5">
+          <div className="pv-surface-2 rounded-xl px-2.5 py-1.5 sm:px-3">
+            <span className="block text-[10px] font-semibold tracking-wide text-[var(--pv-muted)]">ĐIỂM</span>
             <span className="pv-tabular text-base font-bold text-[var(--pv-accent-text)] sm:text-lg">
               {hud.score.toLocaleString('vi-VN')}
             </span>
           </div>
-          <div>
-            <span className="block text-[10px] font-semibold text-[var(--pv-muted)] sm:text-[11px]">KỶ LỤC</span>
+          <div className="pv-surface-2 rounded-xl px-2.5 py-1.5 sm:px-3">
+            <span className="block text-[10px] font-semibold tracking-wide text-[var(--pv-muted)]">KỶ LỤC</span>
             <span className="pv-tabular text-base font-bold text-[var(--pv-fg)] sm:text-lg">
               {Math.max(bestScore, hud.score).toLocaleString('vi-VN')}
             </span>
           </div>
-          <div>
-            <span className="block text-[10px] font-semibold text-[var(--pv-muted)] sm:text-[11px]">CẤP</span>
-            <span className="pv-tabular text-base font-bold text-[var(--pv-mint)]">{hud.level}</span>
+          <div className="pv-surface-2 rounded-xl px-2.5 py-1.5 sm:px-3">
+            <span className="block text-[10px] font-semibold tracking-wide text-[var(--pv-muted)]">CẤP</span>
+            <span className="pv-tabular text-base font-bold text-[var(--pv-mint)] sm:text-lg">{hud.level}</span>
           </div>
-          <div>
-            <span className="block text-[10px] font-semibold text-[var(--pv-muted)] sm:text-[11px]">MẠNG</span>
-            <span className="pv-tabular text-base font-bold text-[var(--pv-fg)]">{hud.lives}</span>
+          <div className="pv-surface-2 rounded-xl px-2.5 py-1.5 sm:px-3">
+            <span className="block text-[10px] font-semibold tracking-wide text-[var(--pv-muted)]">MẠNG</span>
+            <span className="pv-tabular text-base font-bold text-[var(--pv-fg)] sm:text-lg">{hud.lives}</span>
           </div>
           {hud.combo > 1 && (
-            <div className="col-span-2 sm:col-span-1">
-              <span className="block text-[10px] font-semibold text-[var(--pv-muted)] sm:text-[11px]">COMBO</span>
+            <div className="col-span-2 rounded-xl border border-[var(--pv-accent-ring)] bg-[var(--pv-accent-soft)] px-2.5 py-1.5 sm:col-span-1 sm:px-3">
+              <span className="block text-[10px] font-semibold text-[var(--pv-accent-text)]">COMBO</span>
               <span className="pv-tabular text-base font-bold text-[var(--pv-accent-text)]">
                 x{hud.combo}
               </span>
             </div>
           )}
           {hud.extraLabel && (
-            <span className="pv-surface-2 col-span-2 inline-flex items-center justify-center rounded-md px-2.5 py-1 text-xs font-semibold text-[var(--pv-fg)] sm:col-span-1">
+            <span className="pv-surface-2 col-span-2 inline-flex items-center justify-center rounded-xl px-3 py-1.5 text-xs font-semibold text-[var(--pv-fg)] sm:col-span-1">
               {hud.extraLabel}
             </span>
           )}
         </div>
 
-        {/* Compact Touch-Safe Toolbar */}
         <div className="flex flex-wrap items-center justify-end gap-1.5">
-          <span className="pv-tabular hidden rounded-md border border-[var(--pv-border)] px-2 py-1 text-[11px] text-[var(--pv-muted)] md:inline">
+          <span className="pv-tabular hidden rounded-lg border border-[var(--pv-border)] bg-[var(--pv-surface-2)] px-2.5 py-1 text-[11px] font-medium text-[var(--pv-muted)] md:inline">
             {fps} FPS
           </span>
           <button
             type="button"
             onClick={() => setPaused((p) => !p)}
+            aria-pressed={paused}
             aria-label={paused ? 'Tiếp tục chơi' : 'Tạm dừng'}
-            className="pv-btn-secondary flex h-11 w-11 items-center justify-center rounded-lg"
+            className="pv-btn-secondary flex h-11 w-11 items-center justify-center rounded-xl"
           >
             {paused ? <Play className="h-4 w-4" aria-hidden="true" /> : <Pause className="h-4 w-4" aria-hidden="true" />}
           </button>
@@ -304,29 +300,35 @@ export function GameCanvasStage({
             type="button"
             onClick={() => initGame(mode === 'daily' ? seed : Date.now())}
             aria-label="Chơi lại từ đầu"
-            className="pv-btn-secondary flex h-11 w-11 items-center justify-center rounded-lg"
+            className="pv-btn-secondary flex h-11 w-11 items-center justify-center rounded-xl"
           >
             <RotateCcw className="h-4 w-4" aria-hidden="true" />
           </button>
           <button
             type="button"
             onClick={onToggleSound}
+            aria-pressed={soundEnabled}
             aria-label={soundEnabled ? 'Tắt âm thanh 8-bit' : 'Bật âm thanh 8-bit'}
-            className="pv-btn-secondary flex h-11 w-11 items-center justify-center rounded-lg"
+            className={`flex h-11 w-11 items-center justify-center rounded-xl ${
+              soundEnabled
+                ? 'border border-[var(--pv-mint)]/40 bg-[var(--pv-mint-soft)] text-[var(--pv-mint)]'
+                : 'pv-btn-secondary text-[var(--pv-muted)]'
+            }`}
           >
             {soundEnabled ? (
-              <Volume2 className="h-4 w-4 text-[var(--pv-mint)]" aria-hidden="true" />
+              <Volume2 className="h-4 w-4" aria-hidden="true" />
             ) : (
-              <VolumeX className="h-4 w-4 text-[var(--pv-muted)]" aria-hidden="true" />
+              <VolumeX className="h-4 w-4" aria-hidden="true" />
             )}
           </button>
           <button
             type="button"
             onClick={onToggleCrt}
+            aria-pressed={crtEnabled}
             aria-label="Bật tắt bộ lọc CRT"
             title="Bộ lọc màn hình CRT"
-            className={`pv-btn-secondary flex h-11 w-11 items-center justify-center rounded-lg ${
-              crtEnabled ? 'border-[var(--pv-accent)] text-[var(--pv-accent-text)]' : ''
+            className={`flex h-11 w-11 items-center justify-center rounded-xl ${
+              crtEnabled ? 'pv-btn-tonal' : 'pv-btn-secondary'
             }`}
           >
             <Tv className="h-4 w-4" aria-hidden="true" />
@@ -334,10 +336,11 @@ export function GameCanvasStage({
           <button
             type="button"
             onClick={() => setShowTouchPad((s) => !s)}
+            aria-pressed={showTouchPad}
             aria-label="Ẩn hiện tay cầm cảm ứng"
             title="Tay cầm cảm ứng"
-            className={`pv-btn-secondary flex h-11 w-11 items-center justify-center rounded-lg ${
-              showTouchPad ? 'border-[var(--pv-accent)] text-[var(--pv-accent-text)]' : ''
+            className={`flex h-11 w-11 items-center justify-center rounded-xl ${
+              showTouchPad ? 'pv-btn-tonal' : 'pv-btn-secondary'
             }`}
           >
             <Gamepad className="h-4 w-4" aria-hidden="true" />
@@ -346,59 +349,68 @@ export function GameCanvasStage({
             type="button"
             onClick={handleFullscreen}
             aria-label="Toàn màn hình"
-            className="pv-btn-secondary hidden h-11 w-11 items-center justify-center rounded-lg sm:flex"
+            className="pv-btn-secondary hidden h-11 w-11 items-center justify-center rounded-xl sm:flex"
           >
             <Maximize2 className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
       </div>
 
-      {/* Canvas Viewport */}
-      <div className="pv-surface relative flex items-center justify-center overflow-hidden rounded-xl bg-[#050711] p-2 sm:p-4">
+      {/* Arcade Cabinet Viewport */}
+      <div className="pv-surface relative flex items-center justify-center overflow-hidden rounded-2xl bg-[#050711] p-2.5 sm:p-4">
         <canvas
           ref={canvasRef}
           width={adapter.logicalWidth}
           height={adapter.logicalHeight}
           data-testid="pixel-game-canvas"
-          className="pv-pixel-canvas pv-stage-canvas w-full max-w-[720px] rounded-lg border border-[var(--pv-border)] object-contain"
+          className="pv-pixel-canvas pv-stage-canvas w-full max-w-[720px] rounded-xl border border-white/10 object-contain shadow-2xl"
           style={{ aspectRatio: `${adapter.logicalWidth} / ${adapter.logicalHeight}` }}
         />
 
-        {crtEnabled && <div className="pv-crt-overlay absolute inset-0 rounded-xl" />}
+        {crtEnabled && <div className="pv-crt-overlay absolute inset-0 rounded-2xl" />}
 
         {paused && hud.status !== 'gameover' && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/75 p-4 text-center">
-            <h2 className="pv-display text-2xl font-bold text-white">TẠM DỪNG</h2>
-            <p className="text-sm text-slate-300">Nhấn phím P hoặc nút bên dưới để tiếp tục.</p>
-            <button
-              type="button"
-              onClick={() => setPaused(false)}
-              className="pv-btn-primary min-h-[44px] rounded-lg px-6 text-sm"
-            >
-              Tiếp tục chơi
-            </button>
+          <div className="absolute inset-0 flex items-center justify-center bg-black/75 p-4 backdrop-blur-[2px]">
+            <div className="w-full max-w-xs space-y-3 rounded-2xl border border-white/15 bg-[#0F1322]/95 p-6 text-center shadow-2xl">
+              <h2 className="pv-heading text-2xl text-white">TẠM DỪNG</h2>
+              <p className="text-xs text-slate-300">
+                Nhấn <kbd className="pv-kbd">P</kbd> hoặc bấm nút bên dưới để tiếp tục.
+              </p>
+              <button
+                type="button"
+                onClick={() => setPaused(false)}
+                className="pv-btn-primary min-h-[44px] w-full rounded-xl px-6 text-sm"
+              >
+                Tiếp tục chơi
+              </button>
+            </div>
           </div>
         )}
 
         {hud.status === 'gameover' && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/80 p-5 text-center">
-            <h2 className="pv-display text-2xl font-bold text-amber-400">GAME OVER</h2>
-            <p className="pv-tabular text-xl font-bold text-white">
-              Điểm của bạn: {hud.score.toLocaleString('vi-VN')}
-            </p>
-            <p className="text-xs text-slate-300">
-              {mode === 'zen'
-                ? 'Chế độ Zen luyện tập không tính vào bảng xếp hạng.'
-                : 'Điểm của bạn đã được lưu tự động.'}
-            </p>
-            <button
-              type="button"
-              onClick={() => initGame(mode === 'daily' ? seed : Date.now())}
-              className="pv-btn-primary inline-flex min-h-[44px] items-center gap-2 rounded-lg px-6 text-sm"
-            >
-              <RotateCcw className="h-4 w-4" aria-hidden="true" />
-              Chơi lại ngay (R)
-            </button>
+          <div className="absolute inset-0 flex items-center justify-center bg-black/80 p-4 backdrop-blur-[2px]">
+            <div className="w-full max-w-xs space-y-3.5 rounded-2xl border border-amber-400/30 bg-[#0F1322]/95 p-6 text-center shadow-2xl">
+              <h2 className="pv-display text-2xl font-bold text-amber-400">GAME OVER</h2>
+              <div className="rounded-xl border border-white/10 bg-black/40 py-2.5">
+                <span className="block text-[11px] font-medium text-slate-400">Điểm của bạn</span>
+                <p className="pv-tabular text-2xl font-bold text-white">
+                  {hud.score.toLocaleString('vi-VN')}
+                </p>
+              </div>
+              <p className="text-xs leading-relaxed text-slate-300">
+                {mode === 'zen'
+                  ? 'Chế độ Zen luyện tập không tính vào bảng xếp hạng.'
+                  : 'Điểm của bạn đã được lưu tự động.'}
+              </p>
+              <button
+                type="button"
+                onClick={() => initGame(mode === 'daily' ? seed : Date.now())}
+                className="pv-btn-primary inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl px-6 text-sm"
+              >
+                <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                Chơi lại ngay (R)
+              </button>
+            </div>
           </div>
         )}
       </div>
