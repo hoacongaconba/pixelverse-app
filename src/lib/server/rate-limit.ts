@@ -52,6 +52,7 @@ export const authLimiter = new RateLimiter({ maxRequests: 20, windowMs: 60_000 }
 export const scoreLimiter = new RateLimiter({ maxRequests: 30, windowMs: 60_000 });
 export const spriteLimiter = new RateLimiter({ maxRequests: 20, windowMs: 60_000 });
 export const coachLimiter = new RateLimiter({ maxRequests: 25, windowMs: 60_000 });
+export const accountLimiter = new RateLimiter({ maxRequests: 40, windowMs: 60_000 });
 
 export function getClientIp(request: Request): string {
   const xff = request.headers.get('x-forwarded-for');

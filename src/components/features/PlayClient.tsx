@@ -13,6 +13,7 @@ import { useGameContext } from '@/hooks/useGameContext';
 import { useLocalArcadeStore } from '@/hooks/useLocalArcadeStore';
 import { useToast } from '@/components/ui/ToastProvider';
 import { GameCanvasStage } from '@/components/arcade/GameCanvasStage';
+import { SpritePreview } from '@/components/ui/SpritePreview';
 import type { LeaderboardEntry } from '@/lib/server/leaderboard';
 
 const MODE_LABELS: { mode: GameMode; label: string; desc: string }[] = [
@@ -165,30 +166,38 @@ export function PlayClient({ slug }: { slug: string }) {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+        <div className="flex min-w-0 items-center gap-3">
           <Link
             href="/"
             aria-label="Quay lại sảnh Arcade"
-            className="pv-btn-secondary flex h-11 w-11 items-center justify-center rounded-lg"
+            className="pv-btn-secondary flex h-11 w-11 shrink-0 items-center justify-center rounded-lg"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           </Link>
-          <div>
-            <h1 className="pv-display text-xl font-bold text-[var(--pv-fg)] sm:text-2xl">
-              {catalog.title}
-            </h1>
-            <p className="text-xs text-[var(--pv-muted)] sm:text-sm">{catalog.tagline}</p>
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <h1 className="pv-display truncate text-lg font-bold text-[var(--pv-fg)] sm:text-2xl">
+                {catalog.title}
+              </h1>
+              {activeSkin && (
+                <span className="pv-surface-2 inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[11px] font-semibold text-[var(--pv-mint)]">
+                  <SpritePreview pixels={activeSkin.pixels} size={activeSkin.size} displaySize={18} label="Skin đang dùng" />
+                  Skin đang bật
+                </span>
+              )}
+            </div>
+            <p className="truncate text-xs text-[var(--pv-muted)] sm:text-sm">{catalog.tagline}</p>
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Chọn chế độ chơi">
+        <div className="grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap" role="group" aria-label="Chọn chế độ chơi">
           {MODE_LABELS.map((item) => (
             <button
               key={item.mode}
               type="button"
               onClick={() => handleModeChange(item.mode)}
-              className={`min-h-[40px] rounded-lg px-3 text-xs font-semibold ${
+              className={`min-h-[44px] rounded-lg px-3 text-xs font-semibold ${
                 mode === item.mode
                   ? 'pv-btn-primary'
                   : 'pv-btn-secondary text-[var(--pv-muted)] hover:text-[var(--pv-fg)]'
@@ -216,7 +225,7 @@ export function PlayClient({ slug }: { slug: string }) {
           onGameOver={handleGameOver}
         />
 
-        <aside className="space-y-4">
+        <aside className="grid gap-4 md:grid-cols-2 lg:grid-cols-1 lg:content-start">
           <div className="pv-surface rounded-xl p-4">
             <h2 className="flex items-center gap-2 text-sm font-bold text-[var(--pv-fg)]">
               <Keyboard className="h-4 w-4 text-[var(--pv-accent-text)]" aria-hidden="true" />

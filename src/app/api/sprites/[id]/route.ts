@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/server/prisma';
 import { getAuthenticatedUser } from '@/lib/server/auth';
+import { spriteLimiter, getClientIp } from '@/lib/server/rate-limit';
+import { assertSameOrigin, NO_STORE_HEADERS, readJsonWithLimit } from '@/lib/server/security';
 import { updateSpriteSchema } from '@/lib/validation/schemas';
 
 export const dynamic = 'force-dynamic';
@@ -9,26 +11,31 @@ export async function PATCH(
   request: Request,
   context: { params: Promise<{ id: string }> },
 ) {
+  const csrfBlocked = assertSameOrigin(request);
+  if (csrfBlocked) return csrfBlocked;
+
+  const rl = spriteLimiter.check(`sprite-mut:${getClientIp(request)}`);
+  if (!rl.allowed) {
+    return NextResponse.json({ error: 'Thao tác quá nhanh.' }, { status: 429, headers: NO_STORE_HEADERS });
+  }
+
   const user = await getAuthenticatedUser();
   if (!user) {
-    return NextResponse.json({ error: 'Vui lòng đăng nhập.' }, { status: 401 });
+    return NextResponse.json({ error: 'Vui lòng đăng nhập.' }, { status: 401, headers: NO_STORE_HEADERS });
   }
 
   const { id } = await context.params;
   const existing = await prisma.pixelSprite.findUnique({ where: { id } });
   if (!existing) {
-    return NextResponse.json({ error: 'Không tìm thấy Sprite.' }, { status: 404 });
+    return NextResponse.json({ error: 'Không tìm thấy Sprite.' }, { status: 404, headers: NO_STORE_HEADERS });
   }
   if (existing.userId !== user.id && user.role !== 'ADMIN') {
-    return NextResponse.json({ error: 'Bạn không có quyền chỉnh sửa Sprite này.' }, { status: 403 });
+    return NextResponse.json({ error: 'Bạn không có quyền chỉnh sửa Sprite này.' }, { status: 403, headers: NO_STORE_HEADERS });
   }
 
-  let raw: unknown;
-  try {
-    raw = await request.json();
-  } catch {
-    return NextResponse.json({ error: 'Dữ liệu JSON không hợp lệ.' }, { status: 400 });
-  }
+  const bodyResult = await readJsonWithLimit(request, 65_536);
+  if (!bodyResult.ok) return bodyResult.response;
+  const raw = bodyResult.data;
 
   const parsed = updateSpriteSchema.safeParse(raw);
   if (!parsed.success) {
@@ -63,9 +70,17 @@ export async function PATCH(
 }
 
 export async function DELETE(
-  _request: Request,
+  request: Request,
   context: { params: Promise<{ id: string }> },
 ) {
+  const csrfBlocked = assertSameOrigin(request);
+  if (csrfBlocked) return csrfBlocked;
+
+  const rl = spriteLimiter.check(`sprite-mut:${getClientIp(request)}`);
+  if (!rl.allowed) {
+    return NextResponse.json({ error: 'Thao tác quá nhanh.' }, { status: 429, headers: NO_STORE_HEADERS });
+  }
+
   const user = await getAuthenticatedUser();
   if (!user) {
     return NextResponse.json({ error: 'Vui lòng đăng nhập.' }, { status: 401 });

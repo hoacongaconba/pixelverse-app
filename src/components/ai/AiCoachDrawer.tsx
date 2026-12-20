@@ -84,7 +84,7 @@ export function AiCoachDrawer() {
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Mở trợ lý AI Pixel Coach"
-        className="pv-btn-primary fixed right-4 bottom-20 z-30 flex h-12 items-center gap-2 rounded-full px-4 text-sm shadow-lg md:bottom-5"
+        className="pv-btn-primary fixed right-3 bottom-20 z-30 flex h-12 w-12 items-center justify-center gap-2 rounded-full text-sm shadow-lg sm:right-4 sm:w-auto sm:px-4 lg:bottom-5"
       >
         <Bot className="h-5 w-5" aria-hidden="true" />
         <span className="hidden sm:inline">Pixel Coach</span>

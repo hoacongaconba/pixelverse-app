@@ -54,7 +54,9 @@ body {
   background-attachment: fixed;
   color: var(--pv-fg);
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
@@ -112,8 +114,17 @@ select {
   font-weight: 700;
   transition: background-color 150ms ease, transform 120ms ease;
 }
-.pv-btn-primary:hover {
-  background-color: var(--pv-accent-hover);
+@media (hover: hover) {
+  .pv-btn-primary:hover {
+    background-color: var(--pv-accent-hover);
+  }
+  .pv-btn-secondary:hover {
+    border-color: var(--pv-accent);
+  }
+  .pv-card-interactive:hover {
+    transform: translateY(-2px);
+    border-color: var(--pv-accent);
+  }
 }
 .pv-btn-primary:active {
   transform: translateY(1px);
@@ -126,13 +137,33 @@ select {
   font-weight: 600;
   transition: border-color 150ms ease, background-color 150ms ease;
 }
-.pv-btn-secondary:hover {
-  border-color: var(--pv-accent);
+
+.pv-card-interactive {
+  transition: transform 150ms ease, border-color 150ms ease;
 }
 
 .pv-pixel-canvas {
   image-rendering: pixelated;
   image-rendering: crisp-edges;
+}
+
+.pv-stage-canvas {
+  max-height: 44dvh;
+}
+@media (min-width: 640px) {
+  .pv-stage-canvas {
+    max-height: 56vh;
+  }
+}
+@media (min-width: 1024px) {
+  .pv-stage-canvas {
+    max-height: 64vh;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .pv-stage-canvas {
+    max-height: 70dvh;
+  }
 }
 
 .pv-tabular {
@@ -150,7 +181,6 @@ select {
   contain-intrinsic-size: 280px 320px;
 }
 
-/* Lightweight CSS-only optional CRT scanline overlay */
 .pv-crt-overlay {
   pointer-events: none;
   background-image: repeating-linear-gradient(
@@ -163,9 +193,13 @@ select {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .animate-pulse {
+    animation: none;
+  }
+  .pv-card-interactive {
+    transition: border-color 150ms ease;
+  }
+  .pv-card-interactive:hover {
+    transform: none;
   }
 }

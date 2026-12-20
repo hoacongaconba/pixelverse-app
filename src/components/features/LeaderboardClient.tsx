@@ -67,7 +67,7 @@ export function LeaderboardClient() {
         <button
           type="button"
           onClick={() => setSelectedGame('global')}
-          className={`min-h-[42px] rounded-lg px-4 text-xs font-semibold ${
+          className={`min-h-[44px] rounded-lg px-3.5 text-xs font-semibold ${
             selectedGame === 'global' ? 'pv-btn-primary' : 'pv-btn-secondary'
           }`}
         >
@@ -78,7 +78,7 @@ export function LeaderboardClient() {
             key={g.slug}
             type="button"
             onClick={() => setSelectedGame(g.slug)}
-            className={`min-h-[42px] rounded-lg px-4 text-xs font-semibold ${
+            className={`min-h-[44px] rounded-lg px-3.5 text-xs font-semibold ${
               selectedGame === g.slug ? 'pv-btn-primary' : 'pv-btn-secondary'
             }`}
           >

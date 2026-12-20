@@ -14,7 +14,7 @@ interface GameCardProps {
 
 export function GameCard({ game, bestScore, isFavorite, onToggleFavorite }: GameCardProps) {
   return (
-    <article className="pv-surface pv-card-virtual group flex flex-col overflow-hidden rounded-xl transition-transform duration-150 hover:-translate-y-0.5">
+    <article className="pv-surface pv-card-virtual pv-card-interactive group flex flex-col overflow-hidden rounded-xl">
       <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--pv-border)] bg-[#090C18]">
         <Link href={`/play/${game.slug}`} className="block h-full w-full" aria-label={`Chơi ${game.title}`}>
           <PixelCoverArt
@@ -24,7 +24,7 @@ export function GameCard({ game, bestScore, isFavorite, onToggleFavorite }: Game
             className="h-full w-full object-contain p-2 transition-transform duration-200 group-hover:scale-105"
           />
         </Link>
-        <div className="pointer-events-none absolute top-2.5 right-2.5 flex items-center gap-1.5">
+        <div className="pointer-events-none absolute top-2 right-2 flex items-center gap-1.5">
           {game.skinSlot !== 'none' && (
             <span className="inline-flex items-center gap-1 rounded-md bg-black/80 px-2 py-1 text-[11px] font-semibold text-amber-300">
               <Sparkles className="h-3 w-3" aria-hidden="true" />
@@ -35,7 +35,7 @@ export function GameCard({ game, bestScore, isFavorite, onToggleFavorite }: Game
             type="button"
             onClick={onToggleFavorite}
             aria-label={isFavorite ? `Bỏ yêu thích ${game.title}` : `Yêu thích ${game.title}`}
-            className="pointer-events-auto flex h-9 w-9 items-center justify-center rounded-lg bg-black/75 text-white hover:bg-black"
+            className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-lg bg-black/75 text-white hover:bg-black"
           >
             <Heart
               className={`h-4 w-4 ${isFavorite ? 'fill-rose-500 text-rose-500' : 'text-slate-300'}`}

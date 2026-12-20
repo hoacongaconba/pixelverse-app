@@ -71,15 +71,15 @@ export function HomeClient() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <label className="flex items-center gap-1.5 text-xs text-[var(--pv-muted)]">
-            <ArrowUpDown className="h-3.5 w-3.5" aria-hidden="true" />
+        <div className="grid grid-cols-1 gap-2 sm:flex sm:flex-wrap sm:items-center">
+          <label className="flex w-full items-center gap-1.5 text-xs text-[var(--pv-muted)] sm:w-auto">
+            <ArrowUpDown className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span className="sr-only">Sắp xếp danh sách game</span>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as GameSortKey)}
               aria-label="Sắp xếp game"
-              className="pv-btn-secondary min-h-[40px] rounded-lg px-2.5 text-xs"
+              className="pv-btn-secondary min-h-[44px] w-full rounded-lg px-3 text-xs sm:w-auto"
             >
               <option value="featured">Sắp xếp: Nổi bật</option>
               <option value="best-desc">Kỷ lục cao nhất</option>
@@ -93,7 +93,7 @@ export function HomeClient() {
             value={sectionOrder}
             onChange={(e) => setSectionOrder(e.target.value as SectionOrderKey)}
             aria-label="Sắp xếp thứ tự hạng mục"
-            className="pv-btn-secondary min-h-[40px] rounded-lg px-2.5 text-xs"
+            className="pv-btn-secondary min-h-[44px] w-full rounded-lg px-3 text-xs sm:w-auto"
           >
             <option value="games-first">Hạng mục: Game trước</option>
             <option value="daily-first">Hạng mục: Daily trước</option>
@@ -109,7 +109,7 @@ export function HomeClient() {
             key={opt.value}
             type="button"
             onClick={() => setCategory(opt.value)}
-            className={`min-h-[40px] rounded-lg px-3.5 text-xs font-semibold transition-colors ${
+            className={`min-h-[44px] rounded-lg px-3.5 text-xs font-semibold transition-colors ${
               category === opt.value
                 ? 'pv-btn-primary'
                 : 'pv-btn-secondary text-[var(--pv-muted)] hover:text-[var(--pv-fg)]'
@@ -212,33 +212,33 @@ export function HomeClient() {
   return (
     <div className="space-y-8">
       {/* Crisp Neo-Arcade Hero (No eyebrow kicker, no gradient text) */}
-      <section className="pv-surface overflow-hidden rounded-2xl p-6 sm:p-8">
+      <section className="pv-surface overflow-hidden rounded-2xl p-4 sm:p-6 lg:p-8">
         <div className="grid items-center gap-6 lg:grid-cols-[1.35fr_0.85fr]">
           <div className="space-y-4">
-            <h1 className="pv-display text-2xl font-bold leading-tight text-[var(--pv-fg)] sm:text-4xl">
+            <h1 className="pv-display text-[clamp(1.35rem,3.6vw,2.5rem)] font-bold leading-tight text-[var(--pv-fg)]">
               PHÒNG MÁY PIXEL ARCADE TRONG TÚI BẠN
             </h1>
-            <p className="max-w-[62ch] text-base leading-relaxed text-[var(--pv-muted)]">
+            <p className="max-w-[62ch] text-sm leading-relaxed text-[var(--pv-muted)] sm:text-base">
               6 tựa game pixel gốc 60 FPS với âm thanh 8-bit, trình vẽ Pixel Sprite Studio tự tạo Skin nhân vật và bảng xếp hạng toàn cầu — miễn phí 100%, siêu nhẹ cho máy yếu và cài thành App chơi offline.
             </p>
-            <div className="flex flex-wrap gap-3 pt-1">
+            <div className="flex flex-wrap gap-2.5 pt-1 sm:gap-3">
               <Link
                 href="/play/neon-serpent"
-                className="pv-btn-primary inline-flex min-h-[48px] items-center gap-2 rounded-xl px-6 text-sm"
+                className="pv-btn-primary inline-flex min-h-[48px] items-center gap-2 rounded-xl px-5 text-sm sm:px-6"
               >
                 <Play className="h-4 w-4" aria-hidden="true" />
                 Vào chơi ngay
               </Link>
               <Link
                 href="/daily"
-                className="pv-btn-secondary inline-flex min-h-[48px] items-center gap-2 rounded-xl px-5 text-sm"
+                className="pv-btn-secondary inline-flex min-h-[48px] items-center gap-2 rounded-xl px-4 text-sm sm:px-5"
               >
                 <Calendar className="h-4 w-4 text-[var(--pv-accent-text)]" aria-hidden="true" />
                 Thử thách hôm nay
               </Link>
               <Link
                 href="/studio"
-                className="pv-btn-secondary inline-flex min-h-[48px] items-center gap-2 rounded-xl px-5 text-sm"
+                className="pv-btn-secondary inline-flex min-h-[48px] items-center gap-2 rounded-xl px-4 text-sm sm:px-5"
               >
                 <Palette className="h-4 w-4 text-[var(--pv-mint)]" aria-hidden="true" />
                 Vẽ Skin Pixel
@@ -246,7 +246,7 @@ export function HomeClient() {
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-2.5">
+          <div className="grid grid-cols-3 gap-2 sm:grid-cols-6 sm:gap-2.5 lg:grid-cols-3">
             {GAMES_CATALOG.map((g) => (
               <Link
                 key={g.slug}

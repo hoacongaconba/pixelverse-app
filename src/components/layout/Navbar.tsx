@@ -22,21 +22,21 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--pv-border)] bg-[var(--pv-bg)]/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:gap-3 sm:px-4">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-1.5 px-3 sm:px-6 lg:gap-3 lg:px-8">
         <Link
           href="/"
-          className="flex min-h-[44px] min-w-0 items-center gap-2 rounded-lg pr-1 sm:gap-2.5 sm:pr-2"
+          className="flex min-h-[44px] min-w-0 items-center gap-1.5 rounded-lg pr-1 sm:gap-2.5 lg:pr-2"
           aria-label="Trang chủ PixelVerse"
         >
           <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--pv-border)] bg-[var(--pv-surface)] sm:h-9 sm:w-9">
             <Gamepad2 className="h-4 w-4 text-[var(--pv-accent-text)] sm:h-5 sm:w-5" aria-hidden="true" />
           </span>
-          <span className="pv-display truncate text-sm font-bold text-[var(--pv-fg)] sm:text-lg">
+          <span className="pv-display truncate text-xs font-bold text-[var(--pv-fg)] sm:text-base lg:text-lg">
             PIXELVERSE
           </span>
         </Link>
 
-        <nav aria-label="Điều hướng chính" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Điều hướng chính" className="hidden items-center gap-1 lg:flex">
           {NAV_ITEMS.map((item) => {
             const active = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
             const Icon = item.icon;
@@ -45,13 +45,13 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
-                className={`inline-flex min-h-[44px] items-center gap-2 rounded-lg px-3.5 text-sm font-semibold transition-colors ${
+                className={`inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-lg px-3.5 text-sm font-semibold transition-colors ${
                   active
                     ? 'bg-[var(--pv-surface-2)] text-[var(--pv-accent-text)]'
                     : 'text-[var(--pv-muted)] hover:bg-[var(--pv-surface)] hover:text-[var(--pv-fg)]'
                 }`}
               >
-                <Icon className="h-4 w-4" aria-hidden="true" />
+                <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                 {item.label}
               </Link>
             );

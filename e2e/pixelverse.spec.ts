@@ -96,7 +96,7 @@ test.describe('PixelVerse Web & App E2E', () => {
     await page.getByRole('button', { name: /Tài khoản Demo/i }).click();
     await page.waitForURL('**/account');
     await expect(page.getByRole('heading', { name: 'Arcade Demo' })).toBeVisible();
-    await expect(page.getByText(/ARCADE RP/i)).toBeVisible();
+    await expect(page.getByText('ARCADE RP', { exact: true })).toBeVisible();
 
     // Verify Demo account is blocked (403) from mutating /api/account/sync
     const syncStatus = await page.evaluate(async () => {

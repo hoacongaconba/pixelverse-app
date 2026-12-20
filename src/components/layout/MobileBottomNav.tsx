@@ -18,7 +18,7 @@ export function MobileBottomNav() {
   return (
     <nav
       aria-label="Điều hướng di động"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--pv-border)] bg-[var(--pv-bg)]/95 pb-[env(safe-area-inset-bottom,0px)] backdrop-blur-sm md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--pv-border)] bg-[var(--pv-bg)]/95 pb-[env(safe-area-inset-bottom,0px)] backdrop-blur-sm lg:hidden"
     >
       <div className="grid grid-cols-5">
         {MOBILE_TABS.map((tab) => {

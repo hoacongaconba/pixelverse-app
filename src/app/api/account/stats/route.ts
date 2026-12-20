@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/server/prisma';
 import { getAuthenticatedUser } from '@/lib/server/auth';
+import { NO_STORE_HEADERS } from '@/lib/server/security';
 import { computeGlobalArcadeRp } from '@/lib/progression/achievements';
 import { ALL_GAME_SLUGS } from '@/lib/games/registry';
 
@@ -9,7 +10,7 @@ export const dynamic = 'force-dynamic';
 export async function GET() {
   const user = await getAuthenticatedUser();
   if (!user) {
-    return NextResponse.json({ error: 'Vui lòng đăng nhập.' }, { status: 401 });
+    return NextResponse.json({ error: 'Vui lòng đăng nhập.' }, { status: 401, headers: NO_STORE_HEADERS });
   }
 
   const [scores, achievements, sprites, preference] = await Promise.all([
@@ -101,5 +102,5 @@ export async function GET() {
         ? equippedMap.get(preference.activeHeroSpriteId) ?? null
         : null,
     },
-  });
+  }, { headers: NO_STORE_HEADERS });
 }

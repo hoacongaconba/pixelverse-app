@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/server/prisma';
 import { getAuthenticatedUser } from '@/lib/server/auth';
+import { accountLimiter, getClientIp } from '@/lib/server/rate-limit';
+import { assertSameOrigin, NO_STORE_HEADERS, readJsonWithLimit } from '@/lib/server/security';
 import { syncPayloadSchema } from '@/lib/validation/schemas';
 import { validateScoreSubmission } from '@/lib/server/score-validator';
 import { getUtcDateKey } from '@/lib/progression/daily';
@@ -10,23 +12,28 @@ import { serverCache } from '@/lib/server/cache';
 export const dynamic = 'force-dynamic';
 
 export async function POST(request: Request) {
+  const csrfBlocked = assertSameOrigin(request);
+  if (csrfBlocked) return csrfBlocked;
+
+  const rl = accountLimiter.check(`sync:${getClientIp(request)}`);
+  if (!rl.allowed) {
+    return NextResponse.json({ error: 'Đồng bộ quá nhanh.' }, { status: 429, headers: NO_STORE_HEADERS });
+  }
+
   const user = await getAuthenticatedUser();
   if (!user) {
-    return NextResponse.json({ error: 'Vui lòng đăng nhập để đồng bộ.' }, { status: 401 });
+    return NextResponse.json({ error: 'Vui lòng đăng nhập để đồng bộ.' }, { status: 401, headers: NO_STORE_HEADERS });
   }
   if (user.isDemo) {
     return NextResponse.json(
       { error: 'Tài khoản Demo dùng chung không cho phép đồng bộ dữ liệu khách.' },
-      { status: 403 },
+      { status: 403, headers: NO_STORE_HEADERS },
     );
   }
 
-  let raw: unknown;
-  try {
-    raw = await request.json();
-  } catch {
-    return NextResponse.json({ error: 'Dữ liệu JSON không hợp lệ.' }, { status: 400 });
-  }
+  const bodyResult = await readJsonWithLimit(request, 262_144);
+  if (!bodyResult.ok) return bodyResult.response;
+  const raw = bodyResult.data;
 
   const parsed = syncPayloadSchema.safeParse(raw);
   if (!parsed.success) {

@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/server/prisma';
 import { getAuthenticatedUser } from '@/lib/server/auth';
 import { scoreLimiter, getClientIp } from '@/lib/server/rate-limit';
+import { assertSameOrigin, NO_STORE_HEADERS, readJsonWithLimit } from '@/lib/server/security';
 import { scoreSubmitSchema } from '@/lib/validation/schemas';
 import { validateScoreSubmission } from '@/lib/server/score-validator';
 import {
@@ -49,22 +50,28 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+  const csrfBlocked = assertSameOrigin(request);
+  if (csrfBlocked) return csrfBlocked;
+
   const rl = scoreLimiter.check(`score:${getClientIp(request)}`);
   if (!rl.allowed) {
-    return NextResponse.json({ error: 'Gửi điểm quá nhanh. Vui lòng đợi vài giây.' }, { status: 429 });
+    return NextResponse.json(
+      { error: 'Gửi điểm quá nhanh. Vui lòng đợi vài giây.' },
+      { status: 429, headers: NO_STORE_HEADERS },
+    );
   }
 
   const user = await getAuthenticatedUser();
   if (!user) {
-    return NextResponse.json({ error: 'Vui lòng đăng nhập để lưu điểm lên bảng xếp hạng.' }, { status: 401 });
+    return NextResponse.json(
+      { error: 'Vui lòng đăng nhập để lưu điểm lên bảng xếp hạng.' },
+      { status: 401, headers: NO_STORE_HEADERS },
+    );
   }
 
-  let raw: unknown;
-  try {
-    raw = await request.json();
-  } catch {
-    return NextResponse.json({ error: 'Dữ liệu JSON không hợp lệ.' }, { status: 400 });
-  }
+  const bodyResult = await readJsonWithLimit(request, 8_192);
+  if (!bodyResult.ok) return bodyResult.response;
+  const raw = bodyResult.data;
 
   const parsed = scoreSubmitSchema.safeParse(raw);
   if (!parsed.success) {

@@ -316,7 +316,8 @@ export function StudioClient() {
             data-testid="pixel-studio-grid"
             onPointerUp={() => setIsPointerDown(false)}
             onPointerLeave={() => setIsPointerDown(false)}
-            className="mx-auto grid aspect-square w-full max-w-[420px] select-none overflow-hidden rounded-lg border border-[var(--pv-border)] bg-[#090C18]"
+            onPointerCancel={() => setIsPointerDown(false)}
+            className="mx-auto grid aspect-square w-full max-w-[min(92vw,440px)] select-none overflow-hidden rounded-lg border border-[var(--pv-border)] bg-[#090C18]"
             style={{
               gridTemplateColumns: `repeat(${doc.size}, minmax(0, 1fr))`,
               touchAction: 'none',
@@ -345,13 +346,13 @@ export function StudioClient() {
             })}
           </div>
 
-          {/* Retro Swatches */}
+          {/* Retro Swatches — 5 cols (>=44px touchable) on phones, 10 cols on sm+ */}
           <div>
             <div className="mb-2 flex items-center justify-between text-xs text-[var(--pv-muted)]">
               <span>Bảng màu Retro</span>
               <span className="pv-tabular font-semibold text-[var(--pv-fg)]">{color}</span>
             </div>
-            <div className="grid grid-cols-10 gap-1.5">
+            <div className="grid grid-cols-5 gap-2 sm:grid-cols-10 sm:gap-1.5">
               {RETRO_PALETTE.map((swatch) => (
                 <button
                   key={swatch}
@@ -362,7 +363,7 @@ export function StudioClient() {
                   }}
                   aria-label={`Chọn màu ${swatch}`}
                   style={{ backgroundColor: swatch }}
-                  className={`h-8 w-full rounded-md border ${
+                  className={`min-h-[44px] w-full rounded-md border sm:min-h-[36px] ${
                     color === swatch
                       ? 'scale-105 border-white ring-2 ring-[var(--pv-accent)]'
                       : 'border-[var(--pv-border)]'
@@ -513,25 +514,25 @@ export function StudioClient() {
                     </div>
                   </div>
                 </div>
-                <div className="grid grid-cols-3 gap-1">
+                <div className="grid grid-cols-3 gap-1.5">
                   <button
                     type="button"
                     onClick={() => void equipCloudSprite(sp, 'avatar')}
-                    className="pv-btn-secondary min-h-[34px] rounded-md text-[11px]"
+                    className="pv-btn-secondary min-h-[44px] rounded-md px-1 text-[11px]"
                   >
                     Avatar
                   </button>
                   <button
                     type="button"
                     onClick={() => void equipCloudSprite(sp, 'ship')}
-                    className="pv-btn-secondary min-h-[34px] rounded-md text-[11px]"
+                    className="pv-btn-secondary min-h-[44px] rounded-md px-1 text-[11px]"
                   >
                     Phi thuyền
                   </button>
                   <button
                     type="button"
                     onClick={() => void equipCloudSprite(sp, 'hero')}
-                    className="pv-btn-secondary min-h-[34px] rounded-md text-[11px]"
+                    className="pv-btn-secondary min-h-[44px] rounded-md px-1 text-[11px]"
                   >
                     Hero
                   </button>

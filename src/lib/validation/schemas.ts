@@ -14,6 +14,30 @@ export const gameSlugSchema = z.enum(
 
 export const rankedModeSchema = z.enum(['normal', 'hard', 'daily']);
 
+const safeTextRegex = /^[^<>]+$/;
+
+const safeDisplayName = z
+  .string()
+  .transform((s) => s.replace(/[\u0000-\u001F\u007F]/g, '').trim())
+  .pipe(
+    z
+      .string()
+      .min(2, 'Tên hiển thị từ 2–40 ký tự')
+      .max(40)
+      .regex(safeTextRegex, 'Tên hiển thị không được chứa ký tự HTML (< hoặc >)'),
+  );
+
+const safeSpriteTitle = z
+  .string()
+  .transform((s) => s.replace(/[\u0000-\u001F\u007F]/g, '').trim())
+  .pipe(
+    z
+      .string()
+      .min(1, 'Đặt tên cho tác phẩm')
+      .max(40)
+      .regex(safeTextRegex, 'Tên tác phẩm không được chứa ký tự HTML (< hoặc >)'),
+  );
+
 export const registerSchema = z.object({
   email: z.string().trim().email('Email không hợp lệ').max(120),
   username: z
@@ -22,7 +46,7 @@ export const registerSchema = z.object({
     .min(3, 'Tên người dùng từ 3–24 ký tự')
     .max(24)
     .regex(/^[a-zA-Z0-9_]+$/, 'Tên người dùng chỉ gồm chữ, số và dấu gạch dưới'),
-  displayName: z.string().trim().min(2, 'Tên hiển thị từ 2–40 ký tự').max(40),
+  displayName: safeDisplayName,
   password: z
     .string()
     .min(8, 'Mật khẩu tối thiểu 8 ký tự')
@@ -53,7 +77,7 @@ const hexPixelSchema = z.string().regex(/^$|^#[0-9a-fA-F]{6}$/);
 
 export const createSpriteSchema = z
   .object({
-    title: z.string().trim().min(1, 'Đặt tên cho tác phẩm').max(40),
+    title: safeSpriteTitle,
     size: z.union([z.literal(16), z.literal(32)]),
     pixels: z.array(hexPixelSchema),
     category: z.enum(['avatar', 'ship', 'hero', 'art']).default('art'),
@@ -66,7 +90,7 @@ export const createSpriteSchema = z
 
 export const updateSpriteSchema = z
   .object({
-    title: z.string().trim().min(1).max(40).optional(),
+    title: safeSpriteTitle.optional(),
     pixels: z.array(hexPixelSchema).optional(),
     category: z.enum(['avatar', 'ship', 'hero', 'art']).optional(),
     isPublic: z.boolean().optional(),
@@ -84,7 +108,7 @@ export const updatePreferencesSchema = z.object({
 });
 
 export const updateProfileSchema = z.object({
-  displayName: z.string().trim().min(2, 'Tên hiển thị từ 2–40 ký tự').max(40),
+  displayName: safeDisplayName,
 });
 
 export const changePasswordSchema = z.object({

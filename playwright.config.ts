@@ -5,7 +5,7 @@ const browserChannel = process.env.PLAYWRIGHT_CHANNEL || undefined;
 
 export default defineConfig({
   testDir: './e2e',
-  timeout: 30_000,
+  timeout: 35_000,
   retries: 0,
   workers: 1,
   use: {
@@ -19,6 +19,14 @@ export default defineConfig({
       use: {
         ...devices['Desktop Chrome'],
         viewport: { width: 1280, height: 800 },
+      },
+    },
+    {
+      name: 'tablet-chrome',
+      use: {
+        ...devices['Desktop Chrome'],
+        viewport: { width: 768, height: 1024 },
+        hasTouch: true,
       },
     },
     {

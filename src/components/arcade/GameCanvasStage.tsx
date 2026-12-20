@@ -249,47 +249,47 @@ export function GameCanvasStage({
 
   return (
     <div ref={stageWrapperRef} className="space-y-3">
-      {/* HUD Bar */}
-      <div className="pv-surface flex flex-wrap items-center justify-between gap-3 rounded-xl px-4 py-3">
-        <div className="flex flex-wrap items-center gap-4 text-sm">
+      {/* Compact Multi-Screen HUD Bar */}
+      <div className="pv-surface flex flex-col gap-2.5 rounded-xl px-3 py-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-4 sm:py-3">
+        <div className="grid grid-cols-4 gap-2 text-sm sm:flex sm:flex-wrap sm:items-center sm:gap-4">
           <div>
-            <span className="block text-[11px] text-[var(--pv-muted)]">ĐIỂM</span>
-            <span className="pv-tabular text-lg font-bold text-[var(--pv-accent-text)]">
+            <span className="block text-[10px] font-semibold text-[var(--pv-muted)] sm:text-[11px]">ĐIỂM</span>
+            <span className="pv-tabular text-base font-bold text-[var(--pv-accent-text)] sm:text-lg">
               {hud.score.toLocaleString('vi-VN')}
             </span>
           </div>
           <div>
-            <span className="block text-[11px] text-[var(--pv-muted)]">KỶ LỤC</span>
-            <span className="pv-tabular text-lg font-bold text-[var(--pv-fg)]">
+            <span className="block text-[10px] font-semibold text-[var(--pv-muted)] sm:text-[11px]">KỶ LỤC</span>
+            <span className="pv-tabular text-base font-bold text-[var(--pv-fg)] sm:text-lg">
               {Math.max(bestScore, hud.score).toLocaleString('vi-VN')}
             </span>
           </div>
           <div>
-            <span className="block text-[11px] text-[var(--pv-muted)]">CẤP</span>
+            <span className="block text-[10px] font-semibold text-[var(--pv-muted)] sm:text-[11px]">CẤP</span>
             <span className="pv-tabular text-base font-bold text-[var(--pv-mint)]">{hud.level}</span>
           </div>
           <div>
-            <span className="block text-[11px] text-[var(--pv-muted)]">MẠNG</span>
+            <span className="block text-[10px] font-semibold text-[var(--pv-muted)] sm:text-[11px]">MẠNG</span>
             <span className="pv-tabular text-base font-bold text-[var(--pv-fg)]">{hud.lives}</span>
           </div>
           {hud.combo > 1 && (
-            <div>
-              <span className="block text-[11px] text-[var(--pv-muted)]">COMBO</span>
+            <div className="col-span-2 sm:col-span-1">
+              <span className="block text-[10px] font-semibold text-[var(--pv-muted)] sm:text-[11px]">COMBO</span>
               <span className="pv-tabular text-base font-bold text-[var(--pv-accent-text)]">
                 x{hud.combo}
               </span>
             </div>
           )}
           {hud.extraLabel && (
-            <span className="pv-surface-2 rounded-md px-2.5 py-1 text-xs font-semibold text-[var(--pv-fg)]">
+            <span className="pv-surface-2 col-span-2 inline-flex items-center justify-center rounded-md px-2.5 py-1 text-xs font-semibold text-[var(--pv-fg)] sm:col-span-1">
               {hud.extraLabel}
             </span>
           )}
         </div>
 
-        {/* Compact Controls */}
-        <div className="flex items-center gap-1.5">
-          <span className="pv-tabular hidden rounded-md border border-[var(--pv-border)] px-2 py-1 text-[11px] text-[var(--pv-muted)] sm:inline">
+        {/* Compact Touch-Safe Toolbar */}
+        <div className="flex flex-wrap items-center justify-end gap-1.5">
+          <span className="pv-tabular hidden rounded-md border border-[var(--pv-border)] px-2 py-1 text-[11px] text-[var(--pv-muted)] md:inline">
             {fps} FPS
           </span>
           <button
@@ -360,7 +360,7 @@ export function GameCanvasStage({
           width={adapter.logicalWidth}
           height={adapter.logicalHeight}
           data-testid="pixel-game-canvas"
-          className="pv-pixel-canvas max-h-[62vh] w-full max-w-[680px] rounded-lg border border-[var(--pv-border)] object-contain"
+          className="pv-pixel-canvas pv-stage-canvas w-full max-w-[720px] rounded-lg border border-[var(--pv-border)] object-contain"
           style={{ aspectRatio: `${adapter.logicalWidth} / ${adapter.logicalHeight}` }}
         />
 

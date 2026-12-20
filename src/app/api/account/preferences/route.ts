@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/server/prisma';
 import { getAuthenticatedUser } from '@/lib/server/auth';
+import { accountLimiter, getClientIp } from '@/lib/server/rate-limit';
+import { assertSameOrigin, NO_STORE_HEADERS, readJsonWithLimit } from '@/lib/server/security';
 import { updatePreferencesSchema } from '@/lib/validation/schemas';
 
 export const dynamic = 'force-dynamic';
@@ -8,24 +10,29 @@ export const dynamic = 'force-dynamic';
 export async function GET() {
   const user = await getAuthenticatedUser();
   if (!user) {
-    return NextResponse.json({ error: 'Vui lòng đăng nhập.' }, { status: 401 });
+    return NextResponse.json({ error: 'Vui lòng đăng nhập.' }, { status: 401, headers: NO_STORE_HEADERS });
   }
   const preference = await prisma.userPreference.findUnique({ where: { userId: user.id } });
-  return NextResponse.json({ preference });
+  return NextResponse.json({ preference }, { headers: NO_STORE_HEADERS });
 }
 
 export async function PATCH(request: Request) {
-  const user = await getAuthenticatedUser();
-  if (!user) {
-    return NextResponse.json({ error: 'Vui lòng đăng nhập.' }, { status: 401 });
+  const csrfBlocked = assertSameOrigin(request);
+  if (csrfBlocked) return csrfBlocked;
+
+  const rl = accountLimiter.check(`pref:${getClientIp(request)}`);
+  if (!rl.allowed) {
+    return NextResponse.json({ error: 'Cập nhật quá nhanh.' }, { status: 429, headers: NO_STORE_HEADERS });
   }
 
-  let raw: unknown;
-  try {
-    raw = await request.json();
-  } catch {
-    return NextResponse.json({ error: 'Dữ liệu JSON không hợp lệ.' }, { status: 400 });
+  const user = await getAuthenticatedUser();
+  if (!user) {
+    return NextResponse.json({ error: 'Vui lòng đăng nhập.' }, { status: 401, headers: NO_STORE_HEADERS });
   }
+
+  const bodyResult = await readJsonWithLimit(request, 8_192);
+  if (!bodyResult.ok) return bodyResult.response;
+  const raw = bodyResult.data;
 
   const parsed = updatePreferencesSchema.safeParse(raw);
   if (!parsed.success) {
