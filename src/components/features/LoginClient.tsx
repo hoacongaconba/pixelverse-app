@@ -6,8 +6,15 @@ import { useRouter } from 'next/navigation';
 import { Eye, EyeOff, LogIn, Zap, Gamepad2 } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { useToast } from '@/components/ui/ToastProvider';
+import { SocialAuthButtons } from '@/components/auth/SocialAuthButtons';
+import type { PublicOAuthProvider } from '@/lib/server/oauth';
 
-export function LoginClient() {
+interface LoginClientProps {
+  enabledProviders?: PublicOAuthProvider[];
+  initialError?: string;
+}
+
+export function LoginClient({ enabledProviders = [], initialError = '' }: LoginClientProps) {
   const router = useRouter();
   const { refreshUser, loginDemo } = useAuth();
   const { pushToast } = useToast();
@@ -15,7 +22,7 @@ export function LoginClient() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPw, setShowPw] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState(initialError);
   const [submitting, setSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -99,6 +106,8 @@ export function LoginClient() {
             {error}
           </div>
         )}
+
+        <SocialAuthButtons providers={enabledProviders} intent="login" />
 
         <label className="block text-xs font-semibold text-[var(--pv-muted)]">
           Email

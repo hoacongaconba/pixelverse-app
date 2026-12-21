@@ -18,10 +18,11 @@ model User {
   createdAt    DateTime            @default(now())
   updatedAt    DateTime            @updatedAt
 
-  scores       ScoreRecord[]
-  achievements AchievementUnlock[]
-  sprites      PixelSprite[]
-  preference   UserPreference?
+  scores        ScoreRecord[]
+  achievements  AchievementUnlock[]
+  sprites       PixelSprite[]
+  preference    UserPreference?
+  oauthAccounts OAuthAccount[]
 
   @@map("users")
 }
@@ -96,4 +97,19 @@ model UserPreference {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("user_preferences")
+}
+
+model OAuthAccount {
+  id                String   @id @default(cuid())
+  userId            String
+  provider          String
+  providerAccountId String
+  email             String?
+  createdAt         DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+  @@map("oauth_accounts")
 }

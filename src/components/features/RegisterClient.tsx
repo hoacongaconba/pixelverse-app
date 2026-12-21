@@ -6,8 +6,10 @@ import { useRouter } from 'next/navigation';
 import { UserPlus, CheckCircle2, Circle, Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { useToast } from '@/components/ui/ToastProvider';
+import { SocialAuthButtons } from '@/components/auth/SocialAuthButtons';
+import type { PublicOAuthProvider } from '@/lib/server/oauth';
 
-export function RegisterClient() {
+export function RegisterClient({ enabledProviders = [] }: { enabledProviders?: PublicOAuthProvider[] }) {
   const router = useRouter();
   const { refreshUser } = useAuth();
   const { pushToast } = useToast();
@@ -70,6 +72,8 @@ export function RegisterClient() {
             {error}
           </div>
         )}
+
+        <SocialAuthButtons providers={enabledProviders} intent="register" />
 
         <label className="block text-xs font-semibold text-[var(--pv-muted)]">
           Tên hiển thị
