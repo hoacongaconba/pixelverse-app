@@ -63,17 +63,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setEquipped(EMPTY_EQUIPPED);
         return;
       }
-      const data = (await res.json()) as { user: AuthUser | null };
+      const data = (await res.json()) as {
+        user: AuthUser | null;
+        equipped?: EquippedSprites;
+      };
       setUser(data.user);
-      if (data.user) {
-        const statsRes = await fetch('/api/account/stats', { cache: 'no-store' });
-        if (statsRes.ok) {
-          const stats = (await statsRes.json()) as { equipped?: EquippedSprites };
-          setEquipped(stats.equipped ?? EMPTY_EQUIPPED);
-        }
-      } else {
-        setEquipped(EMPTY_EQUIPPED);
-      }
+      setEquipped(data.user ? data.equipped ?? EMPTY_EQUIPPED : EMPTY_EQUIPPED);
     } catch {
       setUser(null);
       setEquipped(EMPTY_EQUIPPED);

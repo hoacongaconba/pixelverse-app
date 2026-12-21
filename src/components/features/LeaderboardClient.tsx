@@ -4,14 +4,8 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Trophy, Play } from 'lucide-react';
 import { GAMES_CATALOG } from '@/data/games-catalog';
+import { getRankBadgeClass } from '@/components/ui/rank-badge';
 import type { LeaderboardEntry } from '@/lib/server/leaderboard';
-
-function rankBadgeStyle(rank: number): string {
-  if (rank === 1) return 'border-amber-400/45 bg-amber-400/18 text-amber-300';
-  if (rank === 2) return 'border-slate-300/35 bg-slate-300/12 text-slate-200';
-  if (rank === 3) return 'border-orange-400/35 bg-orange-400/14 text-orange-300';
-  return 'border-[var(--pv-border)] bg-[var(--pv-surface-2)] text-[var(--pv-muted)]';
-}
 
 export function LeaderboardClient() {
   const [selectedGame, setSelectedGame] = useState<string>('global');
@@ -158,7 +152,7 @@ export function LeaderboardClient() {
                     <tr key={`${entry.userId}-${entry.rank}`} className="transition-colors hover:bg-[var(--pv-surface-2)]/60">
                       <td className="py-3.5 pr-3">
                         <span
-                          className={`pv-tabular inline-flex h-7 w-9 items-center justify-center rounded-lg border text-xs font-bold ${rankBadgeStyle(
+                          className={`pv-tabular inline-flex h-7 w-9 items-center justify-center rounded-lg border text-xs font-bold ${getRankBadgeClass(
                             entry.rank,
                           )}`}
                         >

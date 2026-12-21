@@ -113,11 +113,13 @@ export async function syncUserAchievementsFromDb(userId: string): Promise<string
   const qualified = evaluateUnlockedAchievements({ scores, spriteCount });
   const newlyUnlocked = qualified.filter((code) => !existingSet.has(code));
 
-  for (const code of newlyUnlocked) {
-    await prisma.achievementUnlock
-      .create({ data: { userId, achievementCode: code } })
-      .catch(() => {});
-  }
+  await Promise.all(
+    newlyUnlocked.map((code) =>
+      prisma.achievementUnlock
+        .create({ data: { userId, achievementCode: code } })
+        .catch(() => {}),
+    ),
+  );
 
   return newlyUnlocked;
 }

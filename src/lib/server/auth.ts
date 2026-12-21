@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import { cookies } from 'next/headers';
 import { prisma } from './prisma';
 
-export const SESSION_COOKIE_NAME = 'pv_session';
+const SESSION_COOKIE_NAME = 'pv_session';
 const SESSION_TTL_SEC = 60 * 60 * 24 * 7; // 7 days
 const DEV_FALLBACK_SECRET = 'pixelverse-dev-only-secret-do-not-use-in-production-64ch';
 
@@ -135,4 +135,58 @@ export async function getAuthenticatedUser() {
     },
   });
   return user;
+}
+
+export interface EquippedSpriteSnapshot {
+  id: string;
+  size: number;
+  pixels: string[];
+}
+
+export interface ResolvedEquippedSprites {
+  avatar: EquippedSpriteSnapshot | null;
+  ship: EquippedSpriteSnapshot | null;
+  hero: EquippedSpriteSnapshot | null;
+}
+
+export const EMPTY_EQUIPPED_SPRITES: ResolvedEquippedSprites = {
+  avatar: null,
+  ship: null,
+  hero: null,
+};
+
+export async function resolveEquippedSprites(
+  userId: string,
+  preference?: {
+    activeAvatarSpriteId: string | null;
+    activeShipSpriteId: string | null;
+    activeHeroSpriteId: string | null;
+  } | null,
+): Promise<ResolvedEquippedSprites> {
+  if (!preference) return EMPTY_EQUIPPED_SPRITES;
+  const equippedIds = [
+    preference.activeAvatarSpriteId,
+    preference.activeShipSpriteId,
+    preference.activeHeroSpriteId,
+  ].filter((id): id is string => Boolean(id));
+
+  if (equippedIds.length === 0) return EMPTY_EQUIPPED_SPRITES;
+
+  const rows = await prisma.pixelSprite.findMany({
+    where: {
+      id: { in: equippedIds },
+      OR: [{ userId }, { isPublic: true }],
+    },
+    select: { id: true, size: true, pixelsJson: true },
+  });
+
+  const map = new Map<string, EquippedSpriteSnapshot>(
+    rows.map((s) => [s.id, { id: s.id, size: s.size, pixels: JSON.parse(s.pixelsJson) as string[] }]),
+  );
+
+  return {
+    avatar: preference.activeAvatarSpriteId ? map.get(preference.activeAvatarSpriteId) ?? null : null,
+    ship: preference.activeShipSpriteId ? map.get(preference.activeShipSpriteId) ?? null : null,
+    hero: preference.activeHeroSpriteId ? map.get(preference.activeHeroSpriteId) ?? null : null,
+  };
 }

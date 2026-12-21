@@ -3,25 +3,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { Calendar, Clock, Play, Trophy, Hash } from 'lucide-react';
-import { getDailyChallengeInfo } from '@/lib/progression/daily';
+import { formatUtcCountdown, getDailyChallengeInfo } from '@/lib/progression/daily';
 import { getGameCatalogItem } from '@/data/games-catalog';
 import { PixelCoverArt } from '@/components/ui/PixelCoverArt';
+import { getRankBadgeClass } from '@/components/ui/rank-badge';
 import type { LeaderboardEntry } from '@/lib/server/leaderboard';
-
-function formatCountdown(targetIso: string, nowMs: number): string {
-  const diffSec = Math.max(0, Math.floor((new Date(targetIso).getTime() - nowMs) / 1000));
-  const h = String(Math.floor(diffSec / 3600)).padStart(2, '0');
-  const m = String(Math.floor((diffSec % 3600) / 60)).padStart(2, '0');
-  const s = String(diffSec % 60).padStart(2, '0');
-  return `${h}:${m}:${s}`;
-}
-
-function rankBadgeStyle(rank: number): string {
-  if (rank === 1) return 'border-amber-400/45 bg-amber-400/18 text-amber-300';
-  if (rank === 2) return 'border-slate-300/35 bg-slate-300/12 text-slate-200';
-  if (rank === 3) return 'border-orange-400/35 bg-orange-400/14 text-orange-300';
-  return 'border-[var(--pv-border)] bg-[var(--pv-surface-2)] text-[var(--pv-muted)]';
-}
 
 export function DailyClient() {
   const daily = useMemo(() => getDailyChallengeInfo(), []);
@@ -74,7 +60,7 @@ export function DailyClient() {
             </span>
             <span className="pv-tabular inline-flex items-center gap-1.5 rounded-lg border border-[var(--pv-mint)]/30 bg-[var(--pv-mint-soft)] px-2.5 py-1.5 font-semibold text-[var(--pv-mint)]">
               <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-              Đổi màn sau {nowMs === null ? '--:--:--' : formatCountdown(daily.resetsAtIso, nowMs)}
+              Đổi màn sau {nowMs === null ? '--:--:--' : formatUtcCountdown(daily.resetsAtIso, nowMs)}
             </span>
             <span className="pv-surface-2 pv-tabular inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 font-medium text-[var(--pv-muted)]">
               <Hash className="h-3.5 w-3.5" aria-hidden="true" />
@@ -129,7 +115,7 @@ export function DailyClient() {
                   <tr key={row.userId} className="transition-colors hover:bg-[var(--pv-surface-2)]/60">
                     <td className="py-3 pr-3">
                       <span
-                        className={`pv-tabular inline-flex h-7 w-9 items-center justify-center rounded-lg border text-xs font-bold ${rankBadgeStyle(
+                        className={`pv-tabular inline-flex h-7 w-9 items-center justify-center rounded-lg border text-xs font-bold ${getRankBadgeClass(
                           row.rank,
                         )}`}
                       >

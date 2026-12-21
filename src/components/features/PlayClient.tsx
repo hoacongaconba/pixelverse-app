@@ -14,6 +14,7 @@ import { useLocalArcadeStore } from '@/hooks/useLocalArcadeStore';
 import { useToast } from '@/components/ui/ToastProvider';
 import { GameCanvasStage } from '@/components/arcade/GameCanvasStage';
 import { SpritePreview } from '@/components/ui/SpritePreview';
+import { getRankBadgeClass } from '@/components/ui/rank-badge';
 import type { LeaderboardEntry } from '@/lib/server/leaderboard';
 
 const MODE_LABELS: { mode: GameMode; label: string }[] = [
@@ -22,13 +23,6 @@ const MODE_LABELS: { mode: GameMode; label: string }[] = [
   { mode: 'daily', label: 'Daily UTC' },
   { mode: 'zen', label: 'Zen' },
 ];
-
-function rankBadgeStyle(rank: number): string {
-  if (rank === 1) return 'bg-amber-400/20 text-amber-300 border-amber-400/40';
-  if (rank === 2) return 'bg-slate-300/15 text-slate-200 border-slate-300/35';
-  if (rank === 3) return 'bg-orange-400/15 text-orange-300 border-orange-400/35';
-  return 'bg-[var(--pv-surface)] text-[var(--pv-muted)] border-[var(--pv-border)]';
-}
 
 export function PlayClient({ slug }: { slug: string }) {
   const searchParams = useSearchParams();
@@ -307,7 +301,7 @@ export function PlayClient({ slug }: { slug: string }) {
                   >
                     <div className="flex min-w-0 items-center gap-2.5">
                       <span
-                        className={`pv-tabular inline-flex h-6 w-7 shrink-0 items-center justify-center rounded-md border text-[11px] font-bold ${rankBadgeStyle(
+                        className={`pv-tabular inline-flex h-6 w-7 shrink-0 items-center justify-center rounded-md border text-[11px] font-bold ${getRankBadgeClass(
                           entry.rank,
                         )}`}
                       >

@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { GameSlug } from '@/lib/pixel-engine/types';
 import { evaluateUnlockedAchievements } from '@/lib/progression/achievements';
 
@@ -158,17 +158,35 @@ export function useLocalArcadeStore() {
     [updateStore],
   );
 
-  const pendingScores = store.scores.filter((s) => !s.synced).slice(0, MAX_PENDING);
-  const pendingSprites = store.sprites.filter((s) => !s.synced).slice(0, 20);
-  const localAchievements = evaluateUnlockedAchievements({
-    scores: store.scores,
-    spriteCount: store.sprites.length,
-  });
+  const pendingScores = useMemo(
+    () => store.scores.filter((s) => !s.synced).slice(0, MAX_PENDING),
+    [store.scores],
+  );
+  const pendingSprites = useMemo(
+    () => store.sprites.filter((s) => !s.synced).slice(0, 20),
+    [store.sprites],
+  );
+  const localAchievements = useMemo(
+    () =>
+      evaluateUnlockedAchievements({
+        scores: store.scores,
+        spriteCount: store.sprites.length,
+      }),
+    [store.scores, store.sprites.length],
+  );
+
+  const bestScoreMap = useMemo(() => {
+    const map = new Map<GameSlug, number>();
+    for (const s of store.scores) {
+      const prev = map.get(s.gameSlug) ?? 0;
+      if (s.score > prev) map.set(s.gameSlug, s.score);
+    }
+    return map;
+  }, [store.scores]);
 
   const bestScoreFor = useCallback(
-    (slug: GameSlug) =>
-      store.scores.filter((s) => s.gameSlug === slug).reduce((m, s) => Math.max(m, s.score), 0),
-    [store.scores],
+    (slug: GameSlug) => bestScoreMap.get(slug) ?? 0,
+    [bestScoreMap],
   );
 
   return {

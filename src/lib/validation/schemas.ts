@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { ALL_GAME_SLUGS } from '@/lib/games/registry';
 
-export const gameSlugSchema = z.enum(
+const gameSlugSchema = z.enum(
   ALL_GAME_SLUGS as [
     'neon-serpent',
     'astro-blaster',
@@ -12,7 +12,7 @@ export const gameSlugSchema = z.enum(
   ],
 );
 
-export const rankedModeSchema = z.enum(['normal', 'hard', 'daily']);
+const rankedModeSchema = z.enum(['normal', 'hard', 'daily']);
 
 const safeTextRegex = /^[^<>]+$/;
 

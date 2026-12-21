@@ -33,3 +33,11 @@ export function getDailyChallengeInfo(date: Date = new Date()): DailyChallengeIn
     resetsAtIso: nextMidnight.toISOString(),
   };
 }
+
+export function formatUtcCountdown(targetIso: string, nowMs: number): string {
+  const diffSec = Math.max(0, Math.floor((new Date(targetIso).getTime() - nowMs) / 1000));
+  const h = String(Math.floor(diffSec / 3600)).padStart(2, '0');
+  const m = String(Math.floor((diffSec % 3600) / 60)).padStart(2, '0');
+  const s = String(diffSec % 60).padStart(2, '0');
+  return `${h}:${m}:${s}`;
+}

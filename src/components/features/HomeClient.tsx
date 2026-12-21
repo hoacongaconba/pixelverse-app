@@ -10,7 +10,7 @@ import { useGameContext } from '@/hooks/useGameContext';
 import { GameCard } from '@/components/arcade/GameCard';
 import { PixelCoverArt } from '@/components/ui/PixelCoverArt';
 import { SpritePreview } from '@/components/ui/SpritePreview';
-import { getDailyChallengeInfo } from '@/lib/progression/daily';
+import { formatUtcCountdown, getDailyChallengeInfo } from '@/lib/progression/daily';
 
 type GameSortKey = 'featured' | 'difficulty-asc' | 'difficulty-desc' | 'best-desc' | 'az';
 
@@ -22,14 +22,6 @@ const CATEGORY_OPTIONS: { value: 'all' | GameCategory; label: string }[] = [
   { value: 'roguelike', label: 'Hầm ngục' },
   { value: 'platformer', label: 'Đi cảnh' },
 ];
-
-function formatShortCountdown(targetIso: string, nowMs: number): string {
-  const diffSec = Math.max(0, Math.floor((new Date(targetIso).getTime() - nowMs) / 1000));
-  const h = String(Math.floor(diffSec / 3600)).padStart(2, '0');
-  const m = String(Math.floor((diffSec % 3600) / 60)).padStart(2, '0');
-  const s = String(diffSec % 60).padStart(2, '0');
-  return `${h}:${m}:${s}`;
-}
 
 export function HomeClient() {
   const { store, bestScoreFor, toggleFavorite } = useLocalArcadeStore();
@@ -315,7 +307,7 @@ export function HomeClient() {
               </span>
               <span className="pv-surface-2 pv-tabular inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-semibold text-[var(--pv-mint)]">
                 <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                {nowMs === null ? '--:--:--' : formatShortCountdown(daily.resetsAtIso, nowMs)}
+                {nowMs === null ? '--:--:--' : formatUtcCountdown(daily.resetsAtIso, nowMs)}
               </span>
             </div>
 
