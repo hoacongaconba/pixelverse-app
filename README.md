@@ -1,5 +1,7 @@
 # PixelVerse — Pixel Arcade Web & App Platform
 
+**Live Production:** https://pixelverse-arcade.vercel.app · **Project Context & Timeline:** [PROJECT_CONTEXT.md](./PROJECT_CONTEXT.md) · **Design System:** [DESIGN.md](./DESIGN.md)
+
 A full-stack pixel gaming web platform, offline-capable PWA, and Capacitor 7 mobile app featuring **6 original playable HTML5 Canvas pixel games**, an integrated **Pixel Sprite Studio**, **UTC Daily Seed Challenges**, **Leaderboards & 18 Achievements**, **OWASP-hardened Accounts**, and a **Zero-Key Grounded AI Pixel Coach**.
 
 ## Highlights
